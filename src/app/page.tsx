@@ -11,7 +11,7 @@ export default async function Home() {
   let settings = null;
   let heroSlides = [];
   let about = null;
-  let apartments = [];
+  let catalogs = [];
   let galleryItems = [];
 
   try {
@@ -19,20 +19,36 @@ export default async function Home() {
       settingsRes,
       heroSlidesRes,
       aboutRes,
-      apartmentsRes,
+      catalogsRes,
       galleryItemsRes
     ] = await Promise.all([
       client.fetch(`*[_type == "settings"][0]`),
       client.fetch(`*[_type == "hero"]`),
       client.fetch(`*[_type == "about"][0]`),
-      client.fetch(`*[_type == "apartment"]`),
+      client.fetch(`*[_type == "catalog"] | order(order asc) {
+        _id,
+        titleTR,
+        titleEN,
+        titleRU,
+        descriptionTR,
+        descriptionEN,
+        descriptionRU,
+        coverImage,
+        "catalogFile": catalogFile {
+          asset-> {
+            _ref,
+            url
+          }
+        },
+        order
+      }`),
       client.fetch(`*[_type == "gallery"]`)
     ]);
 
     settings = settingsRes;
     heroSlides = heroSlidesRes || [];
     about = aboutRes;
-    apartments = apartmentsRes || [];
+    catalogs = catalogsRes || [];
     galleryItems = galleryItemsRes || [];
   } catch (err) {
     console.error("Error fetching homepage data from Sanity:", err);
@@ -42,9 +58,10 @@ export default async function Home() {
     <>
       <Hero slides={heroSlides} />
       <About data={about} />
-      <Catalog apartments={apartments} />
+      <Catalog catalogs={catalogs} />
       <Gallery items={galleryItems} />
       <Contact settings={settings} />
     </>
   );
 }
+

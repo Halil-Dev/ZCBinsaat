@@ -1564,9 +1564,185 @@ button {
     padding: 1rem;
 }
 
+.styled-map-placeholder {
+    position: relative;
+    overflow: hidden;
+}
+
 .styled-map-placeholder iframe {
     display: block;
     filter: grayscale(1) invert(0.9) contrast(1.2); /* Sleek dark-styled map look */
+    transition: filter 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.styled-map-placeholder:hover iframe {
+    filter: none; /* Show full-color map on hover */
+}
+
+/* ==========================================================================
+   CATALOG GRID (KATALOGLARIMIZ)
+   ========================================================================== */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.catalog-card {
+    background-color: var(--color-white);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    position: relative;
+}
+
+.catalog-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 159, 194, 0.15);
+}
+
+.catalog-card-image {
+    position: relative;
+    aspect-ratio: 3/2;
+    overflow: hidden;
+}
+
+.catalog-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.catalog-card:hover .catalog-card-image img {
+    transform: scale(1.08);
+}
+
+.catalog-card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        transparent 40%,
+        rgba(46, 48, 59, 0.85) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.catalog-card:hover .catalog-card-overlay {
+    opacity: 1;
+}
+
+.catalog-view-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: scale(0.6);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1) 0.1s;
+    box-shadow: 0 8px 25px rgba(0, 159, 194, 0.4);
+}
+
+.catalog-card:hover .catalog-view-btn {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.catalog-view-btn:hover {
+    background-color: var(--color-accent-hover);
+    transform: scale(1.1) !important;
+}
+
+.catalog-card-body {
+    padding: 2rem;
+}
+
+.catalog-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+}
+
+.catalog-card-desc {
+    font-size: 0.95rem;
+    color: var(--color-grey);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.catalog-download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.catalog-download-btn:hover {
+    color: var(--color-accent-hover);
+    padding-left: 0.5rem;
+}
+
+.catalog-download-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.catalog-download-btn:hover svg {
+    transform: translateY(2px);
+}
+
+/* Catalog Empty State */
+.catalog-empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--color-grey);
+}
+
+.catalog-empty-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: rgba(0, 159, 194, 0.08);
+    color: var(--color-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.catalog-empty-state p {
+    font-size: 1.15rem;
+    font-weight: 500;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
 }
 
 /* ==========================================================================
@@ -1752,8 +1928,8 @@ button {
     .about-grid {
         gap: 4rem;
     }
-    .catalog-container {
-        gap: 2.5rem;
+    .catalog-grid {
+        gap: 2rem;
     }
 }
 
@@ -1772,34 +1948,9 @@ button {
         max-width: 600px;
         margin: 0 auto;
     }
-    .catalog-container {
-        grid-template-columns: 1fr !important;
-        gap: 2.5rem !important;
-    }
-    .catalog-display {
-        order: -1; /* Display panel goes on top on tablet */
-    }
-    .display-panel {
-        grid-template-columns: 1fr !important;
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
         gap: 2rem !important;
-        padding: 2rem !important;
-    }
-    .apartment-list {
-        flex-direction: row !important;
-        overflow-x: auto !important;
-        padding-bottom: 0.75rem !important;
-        gap: 0.75rem !important;
-    }
-    .apartment-list::-webkit-scrollbar {
-        height: 4px;
-    }
-    .apartment-list::-webkit-scrollbar-thumb {
-        background-color: var(--color-accent);
-        border-radius: 2px;
-    }
-    .apt-type-btn {
-        flex-shrink: 0 !important;
-        padding: 1rem 1.5rem !important;
     }
     .gallery-grid {
         grid-template-columns: repeat(2, 1fr) !important;
@@ -1869,17 +2020,9 @@ button {
         padding: 1.5rem !important;
         box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
     }
-    .catalog-summary-card {
-        flex-direction: column;
-        padding: 2rem;
-        gap: 1.5rem;
-    }
-    .total-units {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-        padding-right: 0;
-        padding-bottom: 1.5rem;
-        align-items: flex-start;
+    .catalog-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
     }
     .gallery-filter-tabs {
         flex-wrap: wrap;

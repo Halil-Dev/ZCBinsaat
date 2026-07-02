@@ -28,22 +28,8 @@ export interface LanguageDictionary {
   catalogTag: string;
   catalogTitle: string;
   catalogSubtitle: string;
-  catalogTabOngoing: string;
-  catalogTabCompleted: string;
-  catalogLabelSelling: string;
-  catalogLabelSold: string;
-  catalogTotalLabel: string;
-  catalogTotalSuffix: string;
-  catalogSummaryText: string;
   catalogDownloadPdf: string;
-  catalogDownloadPresentation: string;
-  catalogDownloadPptx: string;
-  catalogPreparing: string;
-  catalogPdfSuccessTitle: string;
-  catalogPdfSuccessMsg: string;
-  catalogBrut: string;
-  catalogFacade: string;
-  catalogBath: string;
+  catalogViewPdf: string;
   contactTag: string;
   contactTitle: string;
   contactSub: string;
@@ -163,7 +149,7 @@ export const siteData: SiteData = {
             menuBtn: "MENÜ",
             menuHome: "Anasayfa",
             menuAbout: "Hakkımızda",
-            menuCatalog: "Projelerimiz",
+            menuCatalog: "Kataloglar",
             menuGallery: "Galeri",
             menuContact: "Bize Ulaşın",
             virtualTour: "Sanal Tur",
@@ -185,26 +171,11 @@ export const siteData: SiteData = {
             aboutOverlayText: "Deprem yönetmeliğine tam uyumlu, kaya zemin analizleri yapılmış sağlam temeller.",
 
             // Catalog Section
-            catalogTag: "PROJELERİMİZ",
-            catalogTitle: "Satılık Lüks Daireler",
-            catalogSubtitle: "Toplam 26 adet bağımsız bölümden oluşan, her ihtiyaca uygun özel planlanmış daire tipleri.",
-            catalogTabOngoing: "Devam Eden",
-            catalogTabCompleted: "Bitenler",
-            catalogLabelSelling: "Satılık Daireler",
-            catalogLabelSold: "Satılanlar",
-            catalogTotalLabel: "TOPLAM",
-            catalogTotalSuffix: "Eşsiz Daire",
-            catalogSummaryText: "Projemiz modern mimari çizgileri, geniş peyzaj alanları, açık havuzu, otoparkı ve çocuk oyun alanları ile konforlu bir hayat sunuyor.",
-            catalogDownloadPdf: "ZCB Proje Kataloğu (PDF)",
-            catalogDownloadPresentation: "ZCB Firma Sunumu (PDF)",
-            catalogDownloadPptx: "ZCB Tanıtım Dosyası (PPTX)",
-            catalogPreparing: "Hazırlanıyor...",
-            catalogPdfSuccessTitle: "Dosya İndirildi",
-            catalogPdfSuccessMsg: "Belge başarıyla indirildi.",
-            
-            catalogBrut: "Brüt Alan",
-            catalogFacade: "Cephe",
-            catalogBath: "Banyo",
+            catalogTag: "KATALOGLARIMIZ",
+            catalogTitle: "Ürün Katalogları",
+            catalogSubtitle: "Ürünlerimizi ve projelerimizi detaylı olarak inceleyebileceğiniz kataloglarımız.",
+            catalogDownloadPdf: "Kataloğu İndir",
+            catalogViewPdf: "Kataloğu Görüntüle",
 
             // Contact Section
             contactTag: "İLETİŞİM",
@@ -253,7 +224,7 @@ export const siteData: SiteData = {
             menuBtn: "MENU",
             menuHome: "Home",
             menuAbout: "About Us",
-            menuCatalog: "Our Projects",
+            menuCatalog: "Catalogs",
             menuGallery: "Gallery",
             menuContact: "Contact Us",
             virtualTour: "Virtual Tour",
@@ -275,26 +246,11 @@ export const siteData: SiteData = {
             aboutOverlayText: "Fully compliant with earthquake regulations, solid foundations with rock ground analysis.",
 
             // Catalog Section
-            catalogTag: "OUR PROJECTS",
-            catalogTitle: "Luxury Apartments for Sale",
-            catalogSubtitle: "A total of 26 independent sections, specially planned apartment types for every need.",
-            catalogTabOngoing: "In Progress",
-            catalogTabCompleted: "Completed",
-            catalogLabelSelling: "Apartments for Sale",
-            catalogLabelSold: "Sold",
-            catalogTotalLabel: "TOTAL",
-            catalogTotalSuffix: "Unique Units",
-            catalogSummaryText: "Our project offers a comfortable life with its modern architectural lines, large landscaped areas, open pool, parking lot, and children's playgrounds.",
-            catalogDownloadPdf: "ZCB Project Catalog (PDF)",
-            catalogDownloadPresentation: "ZCB Presentation (PDF)",
-            catalogDownloadPptx: "ZCB Presentation (PPTX)",
-            catalogPreparing: "Preparing...",
-            catalogPdfSuccessTitle: "Downloaded Successfully",
-            catalogPdfSuccessMsg: "The catalog file has been downloaded.",
-            
-            catalogBrut: "Gross Area",
-            catalogFacade: "Facade",
-            catalogBath: "Bathrooms",
+            catalogTag: "OUR CATALOGS",
+            catalogTitle: "Product Catalogs",
+            catalogSubtitle: "Browse our catalogs to explore our products and projects in detail.",
+            catalogDownloadPdf: "Download Catalog",
+            catalogViewPdf: "View Catalog",
 
             // Contact Section
             contactTag: "CONTACT",
@@ -343,7 +299,7 @@ export const siteData: SiteData = {
             menuBtn: "МЕНЮ",
             menuHome: "Главная",
             menuAbout: "О нас",
-            menuCatalog: "Наши Проекты",
+            menuCatalog: "Каталоги",
             menuGallery: "Галерея",
             menuContact: "Контакты",
             virtualTour: "3D Тур",
@@ -365,26 +321,11 @@ export const siteData: SiteData = {
             aboutOverlayText: "Полное соответствие сейсмическим нормам, прочный фундамент на основе анализа скального грунта.",
 
             // Catalog Section
-            catalogTag: "НАШИ ПРОЕКТЫ",
-            catalogTitle: "Элитные Квартиры на Продажу",
-            catalogSubtitle: "В общей сложности 26 независимых секций, специально спланированные типы квартир для любых нужд.",
-            catalogTabOngoing: "Текущие",
-            catalogTabCompleted: "Завершенные",
-            catalogLabelSelling: "Квартиры в продаже",
-            catalogLabelSold: "Проданные",
-            catalogTotalLabel: "ВСЕГО",
-            catalogTotalSuffix: "Уникальных Квартир",
-            catalogSummaryText: "Наш проект предлагает комфортную жизнь благодаря современным архитектурным линиям, просторным ландшафтным зонам, открытому бассейну, парковке и детским площадкам.",
-            catalogDownloadPdf: "ZCB Проектный Каталог (PDF)",
-            catalogDownloadPresentation: "ZCB Презентация (PDF)",
-            catalogDownloadPptx: "ZCB Презентация (PPTX)",
-            catalogPreparing: "Подготовка...",
-            catalogPdfSuccessTitle: "Скачано Успешно",
-            catalogPdfSuccessMsg: "Файл успешно загружен.",
-            
-            catalogBrut: "Общая площадь",
-            catalogFacade: "Фасад",
-            catalogBath: "Санузлы",
+            catalogTag: "НАШИ КАТАЛОГИ",
+            catalogTitle: "Каталоги Продукции",
+            catalogSubtitle: "Ознакомьтесь с нашими каталогами для подробного изучения наших продуктов и проектов.",
+            catalogDownloadPdf: "Скачать Каталог",
+            catalogViewPdf: "Просмотреть Каталог",
 
             // Contact Section
             contactTag: "КОНТАКТЫ",

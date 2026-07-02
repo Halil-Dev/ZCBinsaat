@@ -1,237 +1,162 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { siteData } from '../data';
 import { urlFor } from '../sanity/lib/client';
 
-interface CatalogProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  apartments?: any[];
+interface CatalogItem {
+  _id: string;
+  titleTR?: string;
+  titleEN?: string;
+  titleRU?: string;
+  descriptionTR?: string;
+  descriptionEN?: string;
+  descriptionRU?: string;
+  coverImage?: unknown;
+  catalogFile?: {
+    asset?: {
+      _ref?: string;
+      url?: string;
+    };
+  };
+  order?: number;
 }
 
-export default function Catalog({ apartments }: CatalogProps) {
+interface CatalogProps {
+  catalogs?: CatalogItem[];
+}
+
+export default function Catalog({ catalogs }: CatalogProps) {
   const { language, t } = useLanguage();
-  const [projectTab, setProjectTab] = useState<'ongoing' | 'completed'>('ongoing');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [displayIndex, setDisplayIndex] = useState(0);
-  const [fade, setFade] = useState(false);
 
-  // Switch tabs and reset active indices
-  const handleTabChange = (tab: 'ongoing' | 'completed') => {
-    if (tab === projectTab) return;
-    setProjectTab(tab);
-    setActiveIndex(0);
-    setDisplayIndex(0);
+  // Get localized field
+  const getField = (item: CatalogItem, field: string) => {
+    const key = `${field}${language}` as keyof CatalogItem;
+    const fallback = `${field}TR` as keyof CatalogItem;
+    return (item[key] as string) || (item[fallback] as string) || '';
   };
 
-  const handleSelect = (index: number) => {
-    if (index === activeIndex) return;
-    setFade(true);
-    setActiveIndex(index);
-    setTimeout(() => {
-      setDisplayIndex(index);
-      setFade(false);
-    }, 300);
-  };
-
-  // Map Sanity apartments or fall back to static data
-  const allApts = (apartments && apartments.length > 0) ? apartments.map((apt) => {
-    let imageUrl = '/assets/floor_plan.png';
+  // Build cover image URL from Sanity
+  const getCoverUrl = (item: CatalogItem) => {
+    if (!item.coverImage) return '/assets/hero_1.png';
     try {
-      if (apt.img) imageUrl = urlFor(apt.img).url();
+      return urlFor(item.coverImage).width(600).height(400).url();
     } catch {
-      imageUrl = '/assets/floor_plan.png';
+      return '/assets/hero_1.png';
     }
+  };
 
-    return {
-      id: apt.id?.current || apt._id || '',
-      img: imageUrl,
-      status: apt.status || 'ongoing',
-      title: apt[`title${language}`] || apt.titleTR || '',
-      badge: apt[`badge${language}`] || apt.badgeTR || '',
-      area: apt[`area${language}`] || apt.areaTR || '',
-      facade: apt[`facade${language}`] || apt.facadeTR || '',
-      bath: apt[`bath${language}`] || apt.bathTR || '',
-    };
-  }) : siteData.apartments.types.map((apt, idx) => {
-    // Statically partition local fallback: 3 ongoing, 2 completed
-    const fallbackStatus = idx < 3 ? 'ongoing' : 'completed';
-    const aptTrans = apt.translations[language];
-    return {
-      id: apt.id,
-      img: apt.img,
-      status: fallbackStatus,
-      title: aptTrans.title,
-      badge: aptTrans.badge,
-      area: aptTrans.area,
-      facade: aptTrans.facade,
-      bath: aptTrans.bath,
-    };
-  });
+  // Build PDF download URL from Sanity file asset
+  const getPdfUrl = (item: CatalogItem) => {
+    if (!item.catalogFile?.asset) return null;
+    // If URL is directly available
+    if (item.catalogFile.asset.url) return item.catalogFile.asset.url;
+    // Build from _ref: file-<id>-pdf → https://cdn.sanity.io/files/<projectId>/<dataset>/<id>.pdf
+    if (item.catalogFile.asset._ref) {
+      const ref = item.catalogFile.asset._ref;
+      const parts = ref.replace('file-', '').split('-');
+      const ext = parts.pop();
+      const id = parts.join('-');
+      return `https://cdn.sanity.io/files/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET}/${id}.${ext}`;
+    }
+    return null;
+  };
 
-  const filteredApts = allApts.filter(apt => apt.status === projectTab);
-  const activeApt = filteredApts[displayIndex];
-
-  // Helper translations for tab sections
-  const currentSubtitle = projectTab === 'ongoing' ? t('catalogLabelSelling') : t('catalogLabelSold');
+  const items = catalogs && catalogs.length > 0 ? catalogs : [];
 
   return (
     <section id="catalog" className="sec-padding bg-light">
       <div className="container">
-        
-        {/* Section title */}
+
+        {/* Section Title */}
         <div className="text-center" style={{ marginBottom: '4rem' }}>
           <span className="section-tag">{t('catalogTag')}</span>
-          <h2 className="section-title">{currentSubtitle}</h2>
+          <h2 className="section-title">{t('catalogTitle')}</h2>
           <p className="section-subtitle">{t('catalogSubtitle')}</p>
         </div>
 
-        {/* Project Type Tabs (Ongoing / Completed) */}
-        <div className="project-tabs-container" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.5rem' }}>
-          <button
-            className={`filter-btn ${projectTab === 'ongoing' ? 'active' : ''}`}
-            onClick={() => handleTabChange('ongoing')}
-            style={{
-              padding: '0.75rem 2rem',
-              fontSize: '0.95rem',
-              fontWeight: '700',
-              backgroundColor: projectTab === 'ongoing' ? 'var(--color-accent)' : 'var(--color-white)',
-              color: projectTab === 'ongoing' ? 'var(--color-white)' : 'var(--color-dark)',
-              textTransform: 'uppercase',
-              transition: 'all 0.3s ease',
-              border: 'none',
-              cursor: 'pointer',
-              boxShadow: '0 4px 10px rgba(0,0,0,0.05)'
-            }}
-          >
-            {t('catalogTabOngoing')}
-          </button>
-          <button
-            className={`filter-btn ${projectTab === 'completed' ? 'active' : ''}`}
-            onClick={() => handleTabChange('completed')}
-            style={{
-              padding: '0.75rem 2rem',
-              fontSize: '0.95rem',
-              fontWeight: '700',
-              backgroundColor: projectTab === 'completed' ? 'var(--color-accent)' : 'var(--color-white)',
-              color: projectTab === 'completed' ? 'var(--color-white)' : 'var(--color-dark)',
-              textTransform: 'uppercase',
-              transition: 'all 0.3s ease',
-              border: 'none',
-              cursor: 'pointer',
-              boxShadow: '0 4px 10px rgba(0,0,0,0.05)'
-            }}
-          >
-            {t('catalogTabCompleted')}
-          </button>
-        </div>
+        {items.length > 0 ? (
+          <div className="catalog-grid">
+            {items.map((item) => {
+              const title = getField(item, 'title');
+              const description = getField(item, 'description');
+              const coverUrl = getCoverUrl(item);
+              const pdfUrl = getPdfUrl(item);
 
-        {filteredApts.length > 0 && activeApt ? (
-          /* Interactive Catalog Grid */
-          <div className="catalog-container" style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.8fr', gap: '4rem' }}>
-            
-            {/* Left Column: Selection list */}
-            <div className="catalog-sidebar">
-              <div className="apartment-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {filteredApts.map((apt, idx) => {
-                  const active = idx === activeIndex;
-                  return (
-                    <button
-                      key={apt.id}
-                      className={`apt-type-btn ${active ? 'active' : ''}`}
-                      onClick={() => handleSelect(idx)}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '1.5rem 2rem',
-                        backgroundColor: active ? 'var(--color-accent)' : 'var(--color-white)',
-                        color: active ? 'var(--color-white)' : 'var(--color-dark)',
-                        boxShadow: '0 4px 10px rgba(0,0,0,0.02)',
-                        transition: 'all 0.3s ease',
-                        borderLeft: active ? '5px solid var(--color-white)' : 'none',
-                        textAlign: 'left'
-                      }}
-                    >
-                      <span style={{ fontWeight: '700', fontSize: '1.05rem' }}>
-                        {apt.title}
-                      </span>
-                      <span 
-                        className="apt-badge" 
-                        style={{ 
-                          fontSize: '0.8rem', 
-                          padding: '0.35rem 0.75rem', 
-                          backgroundColor: active ? 'rgba(255,255,255,0.2)' : 'var(--color-light)', 
-                          color: active ? 'var(--color-white)' : 'var(--color-grey)', 
-                          fontWeight: '700' 
-                        }}
-                      >
-                        {apt.badge}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Right Column: Display Panel */}
-            <div className="catalog-display">
-              <div className="display-panel" style={{ backgroundColor: 'var(--color-white)', padding: '3.5rem', boxShadow: '0 15px 35px rgba(0,0,0,0.05)', display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '3rem', alignItems: 'center' }}>
-                
-                {/* Floor Plan Image */}
-                <div className="panel-image-col">
-                  <img
-                    id="panelAptImg"
-                    src={activeApt.img}
-                    alt={activeApt.title}
-                    className={fade ? 'fade-effect' : ''}
-                    style={{ width: '100%', objectFit: 'contain', maxHeight: '350px' }}
-                  />
-                </div>
-
-                {/* Floor Plan Specs */}
-                <div className="panel-info-col">
-                  <h3 
-                    id="panelAptTitle" 
-                    style={{ fontSize: '1.6rem', fontWeight: '700', color: 'var(--color-dark)', marginBottom: '1.5rem', borderBottom: '2px solid var(--color-light)', paddingBottom: '1rem' }}
-                  >
-                    {activeApt.title} ({activeApt.badge})
-                  </h3>
-                  
-                  <div className="spec-list" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                    <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--color-light)', paddingBottom: '0.75rem' }}>
-                      <span style={{ color: 'var(--color-grey)', fontWeight: '600' }}>{t('catalogBrut')}</span>
-                      <span id="panelAptArea" style={{ fontWeight: '700', color: 'var(--color-dark)' }}>{activeApt.area}</span>
-                    </div>
-                    <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--color-light)', paddingBottom: '0.75rem' }}>
-                      <span style={{ color: 'var(--color-grey)', fontWeight: '600' }}>{t('catalogFacade')}</span>
-                      <span id="panelAptFacade" style={{ fontWeight: '700', color: 'var(--color-dark)' }}>{activeApt.facade}</span>
-                    </div>
-                    <div className="spec-row" style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--color-light)', paddingBottom: '0.75rem' }}>
-                      <span style={{ color: 'var(--color-grey)', fontWeight: '600' }}>{t('catalogBath')}</span>
-                      <span id="panelAptBath" style={{ fontWeight: '700', color: 'var(--color-dark)' }}>{activeApt.bath}</span>
+              return (
+                <div key={item._id} className="catalog-card">
+                  {/* Cover Image */}
+                  <div className="catalog-card-image">
+                    <img
+                      src={coverUrl}
+                      alt={title}
+                      loading="lazy"
+                    />
+                    <div className="catalog-card-overlay">
+                      {pdfUrl && (
+                        <a
+                          href={pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="catalog-view-btn"
+                          title={t('catalogViewPdf')}
+                        >
+                          <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                          </svg>
+                        </a>
+                      )}
                     </div>
                   </div>
-                  
-                  <a href="#contact" className="btn btn-primary btn-block btn-glow" style={{ marginTop: '2.5rem' }}>
-                    {t('menuContact')}
-                  </a>
+
+                  {/* Card Body */}
+                  <div className="catalog-card-body">
+                    <h3 className="catalog-card-title">{title}</h3>
+                    {description && (
+                      <p className="catalog-card-desc">{description}</p>
+                    )}
+                    {pdfUrl && (
+                      <a
+                        href={pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="catalog-download-btn"
+                      >
+                        <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                          <polyline points="7 10 12 15 17 10"/>
+                          <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        {t('catalogDownloadPdf')}
+                      </a>
+                    )}
+                  </div>
                 </div>
-
-              </div>
-            </div>
-
+              );
+            })}
           </div>
         ) : (
-          <div className="text-center" style={{ padding: '5rem 0', color: 'var(--color-grey)', fontSize: '1.2rem', fontWeight: '500' }}>
-            {language === 'TR' 
-              ? 'Bu kategoride henüz daire bulunmamaktadır.' 
-              : language === 'EN' 
-                ? 'No apartments in this category yet.' 
-                : 'В этой категории пока нет квартир.'}
+          <div className="catalog-empty-state">
+            <div className="catalog-empty-icon">
+              <svg width="48" height="48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <p>
+              {language === 'TR'
+                ? 'Henüz katalog eklenmemiştir. Yakında burada olacak!'
+                : language === 'EN'
+                  ? 'No catalogs have been added yet. Coming soon!'
+                  : 'Каталоги пока не добавлены. Скоро здесь будут!'}
+            </p>
           </div>
         )}
+
       </div>
     </section>
   );
