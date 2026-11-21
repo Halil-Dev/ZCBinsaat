@@ -16,6 +16,16 @@ export default defineType({
       type: 'string',
     }),
     defineField({
+      name: 'phone2',
+      title: 'Telefon Numarası2 (Görünen)',
+      type: 'string',
+    }),
+    defineField({
+      name: 'phoneRaw2',
+      title: 'Telefon Numarası2 (Link - Boşluksuz)',
+      type: 'string',
+    }),
+    defineField({
       name: 'email',
       title: 'E-Posta Adresi',
       type: 'string',
