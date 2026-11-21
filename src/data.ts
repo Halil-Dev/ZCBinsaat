@@ -100,7 +100,9 @@ export interface SiteData {
   languages: SupportedLanguages[];
   contactInfo: {
     phone: string;
+    phone2: string;
     phoneRaw: string;
+    phoneRaw2: string;
     email: string;
     address: string;
     googleMapsIframe: string;
@@ -128,7 +130,9 @@ export const siteData: SiteData = {
     // Contact Info & Socials (shared across languages or static)
     contactInfo: {
         phone: "+90 (532) 668 89 25",
+        phone2: "+90 (539) 691 19 82",
         phoneRaw: "+905326688925",
+        phoneRaw2: "+905396911982",
         email: "info@zcbinsaat.com",
         address: "Bayramoğlu, Fatih Sultan Mehmet Cd. No:142-1, 41700 Darıca/Kocaeli",
         googleMapsIframe: "https://maps.google.com/maps?q=ZCB%20%C4%B0n%C5%9Faat%20M%C3%BChendislik%20Mimarl%C4%B1k&t=&z=15&ie=UTF8&iwloc=&output=embed",

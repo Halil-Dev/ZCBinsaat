@@ -24,7 +24,9 @@ export default function Contact({ settings }: ContactProps) {
   const { showToast } = useToast();
 
   const phone = settings?.phone || siteData.contactInfo.phone;
+  const phone2 = settings?.phone2 || siteData.contactInfo.phone2;
   const phoneRaw = settings?.phoneRaw || siteData.contactInfo.phoneRaw;
+  const phoneRaw2 = settings?.phoneRaw2 || siteData.contactInfo.phoneRaw2;
   const email = settings?.email || siteData.contactInfo.email;
   const address = settings?.address || siteData.contactInfo.address;
   const googleMapsIframe = settings?.googleMapsIframe || siteData.contactInfo.googleMapsIframe;
