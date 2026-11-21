@@ -3,6 +3,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { urlFor } from '../sanity/lib/client';
+import { projectId, dataset } from '../sanity/env';
 
 interface CatalogItem {
   _id: string;
@@ -57,7 +58,7 @@ export default function Catalog({ catalogs }: CatalogProps) {
       const parts = ref.replace('file-', '').split('-');
       const ext = parts.pop();
       const id = parts.join('-');
-      return `https://cdn.sanity.io/files/${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}/${process.env.NEXT_PUBLIC_SANITY_DATASET}/${id}.${ext}`;
+      return `https://cdn.sanity.io/files/${projectId}/${dataset}/${id}.${ext}`;
     }
     return null;
   };

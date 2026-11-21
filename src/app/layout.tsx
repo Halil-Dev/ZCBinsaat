@@ -69,7 +69,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="tr" className="scroll-smooth">
+    <html lang="tr" className="scroll-smooth" data-scroll-behavior="smooth">
       <body className={`${outfit.variable} ${inter.variable} antialiased`}>
         <LanguageProvider>
           <ToastProvider>

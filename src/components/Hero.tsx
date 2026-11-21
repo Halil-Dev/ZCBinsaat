@@ -93,6 +93,18 @@ export default function Hero({ slides }: HeroProps) {
     setProgress(0);
   };
 
+  const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const id = href.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+  };
+
   return (
     <section className="hero-section">
       <div className="slider-container">
@@ -113,10 +125,18 @@ export default function Hero({ slides }: HeroProps) {
                 <h1 className="slide-title">{slide.title}</h1>
                 <p className="slide-desc">{slide.desc}</p>
                 <div className="slide-actions">
-                  <a href={slide.btnPrimaryLink} className="btn btn-primary btn-glow">
+                  <a 
+                    href={slide.btnPrimaryLink} 
+                    className="btn btn-primary btn-glow"
+                    onClick={(e) => handleAnchorClick(e, slide.btnPrimaryLink)}
+                  >
                     {slide.btnPrimaryText}
                   </a>
-                  <a href={slide.btnOutlineLink} className="btn btn-outline">
+                  <a 
+                    href={slide.btnOutlineLink} 
+                    className="btn btn-outline"
+                    onClick={(e) => handleAnchorClick(e, slide.btnOutlineLink)}
+                  >
                     {slide.btnOutlineText}
                   </a>
                 </div>
@@ -155,7 +175,11 @@ export default function Hero({ slides }: HeroProps) {
         </div>
 
         <div className="floating-widgets">
-          <a href="#contact" className="widget-btn virtual-tour-btn">
+          <a 
+            href="#contact" 
+            className="widget-btn virtual-tour-btn"
+            onClick={(e) => handleAnchorClick(e, '#contact')}
+          >
             <svg style={{ marginRight: '8px' }} width="20" height="20" fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
               <path d="M2 1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h9.586a1 1 0 0 1 .707.293l2.853 2.853A.5.5 0 0 0 16 13.793V2a1 1 0 0 0-1-1H2z"/>
             </svg>

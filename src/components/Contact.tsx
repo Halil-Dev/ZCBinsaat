@@ -35,7 +35,8 @@ export default function Contact({ settings }: ContactProps) {
     name: '',
     phone: '',
     email: '',
-    message: ''
+    message: '',
+    website: '' // Bot honeypot
   });
   const [sending, setSending] = useState(false);
 
@@ -57,14 +58,21 @@ export default function Contact({ settings }: ContactProps) {
     setSending(true);
 
     try {
-      const result = await submitContactForm(formData);
+      const result = await submitContactForm({
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email,
+        message: formData.message,
+        honeypot: formData.website,
+      });
       if (result.success) {
         showToast(t('formSuccessTitle'), t('formSuccessMsg'), false);
         setFormData({
           name: '',
           phone: '',
           email: '',
-          message: ''
+          message: '',
+          website: ''
         });
       } else {
         showToast(t('formErrorTitle'), result.error || t('formErrorMsg'), true);
@@ -176,6 +184,18 @@ export default function Contact({ settings }: ContactProps) {
 
               <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
                 
+                {/* Bot (Spam) koruması için gizli alan */}
+                <div style={{ display: 'none', position: 'absolute', left: '-9999px', opacity: 0 }} aria-hidden="true">
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 <div className="form-group" style={{ position: 'relative' }}>
                   <input
                     type="text"

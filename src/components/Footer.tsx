@@ -24,6 +24,17 @@ export default function Footer({ settings }: FooterProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
+  };
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -48,9 +59,8 @@ export default function Footer({ settings }: FooterProps) {
           <div className="footer-links-col">
             <h4>{t('footerTitleProj')}</h4>
             <ul>
-              <li><Link href="/#catalog">{t('menuCatalog')}</Link></li>
-              <li><Link href="/#gallery">{t('menuGallery')}</Link></li>
-              <li><Link href="/#catalog">{t('footerCatalog')}</Link></li>
+              <li><Link href="/#catalog" onClick={(e) => handleSectionClick(e, 'catalog')}>{t('menuCatalog')}</Link></li>
+              <li><Link href="/#gallery" onClick={(e) => handleSectionClick(e, 'gallery')}>{t('menuGallery')}</Link></li>
             </ul>
           </div>
 
@@ -60,7 +70,6 @@ export default function Footer({ settings }: FooterProps) {
               <li><Link href="/kvkk">{t('footerLinkKvkk')}</Link></li>
               <li><Link href="/cerez-politikasi">{t('footerLinkCookies')}</Link></li>
               <li><Link href="/kullanim-kosullari">{t('footerLinkTerms')}</Link></li>
-              <li><Link href="/zcb-admin-panel">Admin</Link></li>
             </ul>
           </div>
         </div>

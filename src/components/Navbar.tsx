@@ -36,9 +36,25 @@ export default function Navbar({ settings }: NavbarProps) {
       } else {
         setScrolled(false);
       }
+
+      // Kullanıcı sayfayı yukarı kaydırdığında veya gezindiğinde URL'deki #hash etiketini temizle
+      if (window.location.hash) {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    // Eğer sayfa doğrudan #hash ile açıldıysa, ilgili bölüme kaydıktan sonra URL'i temizle
+    if (window.location.hash) {
+      const timer = setTimeout(() => {
+        window.history.replaceState(null, '', window.location.pathname);
+      }, 800);
+      return () => {
+        clearTimeout(timer);
+        window.removeEventListener('scroll', handleScroll);
+      };
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -60,17 +76,32 @@ export default function Navbar({ settings }: NavbarProps) {
   };
 
   const toggleMenu = () => {
-    setMenuOpen(!menuOpen);
-    if (!menuOpen) {
-      document.body.classList.add('menu-open');
-    } else {
-      document.body.classList.remove('menu-open');
-    }
+    setMenuOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        document.body.classList.add('menu-open');
+      } else {
+        document.body.classList.remove('menu-open');
+      }
+      return next;
+    });
   };
 
   const closeMenu = () => {
     setMenuOpen(false);
     document.body.classList.remove('menu-open');
+  };
+
+  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    closeMenu();
+    if (pathname === '/') {
+      e.preventDefault();
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+    }
   };
 
   const pathname = usePathname();
@@ -100,7 +131,7 @@ export default function Navbar({ settings }: NavbarProps) {
             <div className={`lang-selector ${langOpen ? 'open' : ''}`} ref={langRef}>
               <button 
                 className="lang-btn" 
-                onClick={() => setLangOpen(!langOpen)}
+                onClick={() => setLangOpen((prev) => !prev)}
                 aria-expanded={langOpen}
               >
                 <span>{language}</span>
@@ -152,17 +183,17 @@ export default function Navbar({ settings }: NavbarProps) {
                 </Link>
               </li>
               <li>
-                <Link href="/#catalog" className="menu-link" onClick={closeMenu}>
+                <Link href="/#catalog" className="menu-link" onClick={(e) => handleSectionClick(e, 'catalog')}>
                   {t('menuCatalog')}
                 </Link>
               </li>
               <li>
-                <Link href="/#gallery" className="menu-link" onClick={closeMenu}>
+                <Link href="/#gallery" className="menu-link" onClick={(e) => handleSectionClick(e, 'gallery')}>
                   {t('menuGallery')}
                 </Link>
               </li>
               <li>
-                <Link href="/#contact" className="menu-link" onClick={closeMenu}>
+                <Link href="/#contact" className="menu-link" onClick={(e) => handleSectionClick(e, 'contact')}>
                   {t('menuContact')}
                 </Link>
               </li>
