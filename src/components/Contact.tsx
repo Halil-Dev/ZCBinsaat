@@ -117,9 +117,16 @@ export default function Contact({ settings }: ContactProps) {
                   <h4 style={{ fontSize: '0.85rem', color: '#a5a9b4', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.35rem' }}>
                     {t('contactLabelPhoneTitle')}
                   </h4>
-                  <a href={`tel:${phoneRaw}`} style={{ color: 'var(--color-white)', fontWeight: '700', fontSize: '1.15rem' }}>
-                    {phone}
-                  </a>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                    <a href={`tel:${phoneRaw}`} style={{ color: 'var(--color-white)', fontWeight: '700', fontSize: '1.15rem' }}>
+                      {phone}
+                    </a>
+                    {phone2 && (
+                      <a href={`tel:${phoneRaw2 || phone2}`} style={{ color: 'var(--color-white)', fontWeight: '700', fontSize: '1.15rem' }}>
+                        {phone2}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
 
