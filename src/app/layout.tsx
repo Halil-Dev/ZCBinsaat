@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ToastProvider } from "@/context/ToastContext";
+import CookieConsentWrapper from "@/components/CookieConsentWrapper";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -78,6 +79,7 @@ export default async function RootLayout({
               {children}
             </main>
             <Footer settings={settings} />
+            <CookieConsentWrapper />
           </ToastProvider>
         </LanguageProvider>
       </body>

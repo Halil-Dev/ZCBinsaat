@@ -62,6 +62,10 @@ export interface LanguageDictionary {
   formErrorMsg: string;
   lightboxCategory: string;
   lightboxTitle: string;
+  cookieText: string;
+  cookiePolicyLink: string;
+  cookieAcceptAll: string;
+  cookieRejectNonEssential: string;
 }
 
 export type SupportedLanguages = 'TR' | 'EN' | 'RU';
@@ -219,7 +223,11 @@ export const siteData: SiteData = {
             
             // Lightbox
             lightboxCategory: "Kategori",
-            lightboxTitle: "Görsel Başlığı"
+            lightboxTitle: "Görsel Başlığı",
+            cookieText: "Bu web sitesi, deneyiminizi iyileştirmek için çerezler kullanmaktadır.",
+            cookiePolicyLink: "Çerez Politikası",
+            cookieAcceptAll: "Tümünü Kabul Et",
+            cookieRejectNonEssential: "Sadece Zorunlu"
         },
         EN: {
             // General & Nav
@@ -294,7 +302,11 @@ export const siteData: SiteData = {
 
             // Lightbox
             lightboxCategory: "Category",
-            lightboxTitle: "Image Title"
+            lightboxTitle: "Image Title",
+            cookieText: "This website uses cookies to improve your experience.",
+            cookiePolicyLink: "Cookie Policy",
+            cookieAcceptAll: "Accept All",
+            cookieRejectNonEssential: "Essential Only"
         },
         RU: {
             // General & Nav
@@ -369,7 +381,11 @@ export const siteData: SiteData = {
 
             // Lightbox
             lightboxCategory: "Категория",
-            lightboxTitle: "Название картинки"
+            lightboxTitle: "Название картинки",
+            cookieText: "Этот сайт использует файлы cookie для улучшения вашего опыта.",
+            cookiePolicyLink: "Политика Cookie",
+            cookieAcceptAll: "Принять все",
+            cookieRejectNonEssential: "Только необходимые"
         }
     },
 
