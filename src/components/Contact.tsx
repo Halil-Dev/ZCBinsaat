@@ -10,7 +10,9 @@ import { submitContactForm } from '../app/actions';
 interface ContactProps {
   settings?: {
     phone?: string;
+    phone2?: string;
     phoneRaw?: string;
+    phoneRaw2?: string;
     email?: string;
     address?: string;
     googleMapsIframe?: string;
