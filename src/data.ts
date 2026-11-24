@@ -60,27 +60,22 @@ export interface LanguageDictionary {
   formSuccessMsg: string;
   formErrorTitle: string;
   formErrorMsg: string;
+  formKvkkError: string;
+  formEmailError: string;
+  formPhoneError: string;
+  contactKvkkLink: string;
+  contactKvkkText: string;
+  contactMarketingText: string;
   lightboxCategory: string;
   lightboxTitle: string;
   cookieText: string;
   cookiePolicyLink: string;
   cookieAcceptAll: string;
   cookieRejectNonEssential: string;
+  cookiePreferencesBtn: string;
 }
 
 export type SupportedLanguages = 'TR' | 'EN' | 'RU';
-
-export interface ApartmentDetails {
-  id: string;
-  img: string;
-  translations: Record<SupportedLanguages, {
-    title: string;
-    badge: string;
-    area: string;
-    facade: string;
-    bath: string;
-  }>;
-}
 
 export interface GalleryItem {
   image: string;
@@ -120,10 +115,6 @@ export interface SiteData {
   translations: Record<SupportedLanguages, LanguageDictionary>;
   heroSlides: HeroSlide[];
   heroTranslations: Record<SupportedLanguages, Record<string, string>>;
-  apartments: {
-    totalCount: number;
-    types: ApartmentDetails[];
-  };
   galleryItems: GalleryItem[];
 }
 
@@ -213,13 +204,19 @@ export const siteData: SiteData = {
             footerLinkCookies: "Çerez Politikası",
             footerLinkTerms: "Kullanım Koşulları",
             footerCatalog: "Katalog",
-            footerCopyright: "© 2026 ZCB İnşaat & Mühendislik. Tüm Hakları Saklıdır. Tasarım ve Geliştirme.",
+            footerCopyright: "© 2026 ZCB İnşaat & Mühendislik. Tüm Hakları Saklıdır.",
 
             // Forms & Toast
             formSuccessTitle: "Mesajınız İletildi!",
             formSuccessMsg: "Talebiniz başarıyla alındı. Satış ofisimiz en kısa sürede sizinle iletişime geçecektir.",
             formErrorTitle: "Hata!",
             formErrorMsg: "Lütfen tüm zorunlu alanları doldurun.",
+            formKvkkError: "Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretlemelisiniz.",
+            formEmailError: "Lütfen geçerli bir e-posta adresi giriniz.",
+            formPhoneError: "Lütfen geçerli bir telefon numarası giriniz.",
+            contactKvkkLink: "KVKK Aydınlatma Metni",
+            contactKvkkText: "'ni okudum, anladım ve kişisel verilerimin bu kapsamda işlenmesini onaylıyorum.",
+            contactMarketingText: "ZCB İnşaat & Mühendislik tarafından projeler ve kampanyalar hakkında SMS, e-posta ve telefon yoluyla ticari elektronik ileti gönderilmesini onaylıyorum.",
             
             // Lightbox
             lightboxCategory: "Kategori",
@@ -227,7 +224,8 @@ export const siteData: SiteData = {
             cookieText: "Bu web sitesi, deneyiminizi iyileştirmek için çerezler kullanmaktadır.",
             cookiePolicyLink: "Çerez Politikası",
             cookieAcceptAll: "Tümünü Kabul Et",
-            cookieRejectNonEssential: "Sadece Zorunlu"
+            cookieRejectNonEssential: "Sadece Zorunlu",
+            cookiePreferencesBtn: "Çerez Tercihleri"
         },
         EN: {
             // General & Nav
@@ -292,13 +290,19 @@ export const siteData: SiteData = {
             footerLinkCookies: "Cookie Policy",
             footerLinkTerms: "Terms of Use",
             footerCatalog: "Catalog",
-            footerCopyright: "© 2026 ZCB Construction & Engineering. All Rights Reserved. Design and Development.",
+            footerCopyright: "© 2026 ZCB Construction & Engineering. All Rights Reserved.",
 
             // Forms & Toast
             formSuccessTitle: "Message Sent!",
             formSuccessMsg: "Your request has been successfully received. Our sales office will contact you as soon as possible.",
             formErrorTitle: "Error!",
             formErrorMsg: "Please fill in all required fields.",
+            formKvkkError: "Please accept the KVKK Clarification Text to continue.",
+            formEmailError: "Please enter a valid email address.",
+            formPhoneError: "Please enter a valid phone number.",
+            contactKvkkLink: "KVKK Clarification Text",
+            contactKvkkText: ": I have read, understood, and consent to the processing of my personal data.",
+            contactMarketingText: "I consent to receive commercial electronic messages (SMS, email, phone) from ZCB Construction & Engineering regarding projects and announcements.",
 
             // Lightbox
             lightboxCategory: "Category",
@@ -306,7 +310,8 @@ export const siteData: SiteData = {
             cookieText: "This website uses cookies to improve your experience.",
             cookiePolicyLink: "Cookie Policy",
             cookieAcceptAll: "Accept All",
-            cookieRejectNonEssential: "Essential Only"
+            cookieRejectNonEssential: "Essential Only",
+            cookiePreferencesBtn: "Cookie Preferences"
         },
         RU: {
             // General & Nav
@@ -371,13 +376,19 @@ export const siteData: SiteData = {
             footerLinkCookies: "Политика использования файлов cookie",
             footerLinkTerms: "Условия использования",
             footerCatalog: "Каталог",
-            footerCopyright: "© 2026 ZCB Строительство & Инжиниринг. Все права защищены. Дизайн и Разработка.",
+            footerCopyright: "© 2026 ZCB Строительство & Инжиниринг. Все права защищены.",
 
             // Forms & Toast
             formSuccessTitle: "Сообщение Отправлено!",
             formSuccessMsg: "Ваш запрос был успешно получен. Наш офис продаж свяжется с вами в ближайшее время.",
             formErrorTitle: "Ошибка!",
             formErrorMsg: "Пожалуйста, заполните все обязательные поля.",
+            formKvkkError: "Пожалуйста, подтвердите согласие с политикой KVKK для продолжения.",
+            formEmailError: "Пожалуйста, введите корректный адрес электронной почты.",
+            formPhoneError: "Пожалуйста, введите корректный номер телефона.",
+            contactKvkkLink: "Политикой конфиденциальности (KVKK)",
+            contactKvkkText: " — я ознакомился(ась) и даю согласие на обработку моих персональных данных.",
+            contactMarketingText: "Я согласен(на) на получение коммерческих электронных сообщений (SMS, эл. почта, телефон) от ZCB Строительство & Инжиниринг.",
 
             // Lightbox
             lightboxCategory: "Категория",
@@ -385,14 +396,15 @@ export const siteData: SiteData = {
             cookieText: "Этот сайт использует файлы cookie для улучшения вашего опыта.",
             cookiePolicyLink: "Политика Cookie",
             cookieAcceptAll: "Принять все",
-            cookieRejectNonEssential: "Только необходимые"
+            cookieRejectNonEssential: "Только необходимые",
+            cookiePreferencesBtn: "Настройки Cookie"
         }
     },
 
     // Dynamic Hero Slides
     heroSlides: [
         {
-            image: "assets/hero_1.png",
+            image: "/assets/hero_1.png",
             tagKey: "aboutTag",
             titleKey: "hero1Title",
             descKey: "hero1Desc",
@@ -400,7 +412,7 @@ export const siteData: SiteData = {
             btnPrimaryKey: "getAQuote"
         },
         {
-            image: "assets/hero_2.png",
+            image: "/assets/hero_2.png",
             tagKey: "hero2Tag",
             titleKey: "hero2Title",
             descKey: "hero2Desc",

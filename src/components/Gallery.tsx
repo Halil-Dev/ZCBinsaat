@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { siteData, LanguageDictionary } from '../data';
 import { urlFor } from '../sanity/lib/client';
@@ -135,9 +136,11 @@ export default function Gallery({ items }: GalleryProps) {
                   cursor: 'pointer'
                 }}
               >
-                <img
+                <Image
                   src={item.image}
-                  alt={itemTrans.title}
+                  alt={itemTrans.title || 'ZCB İnşaat Galeri'}
+                  width={600}
+                  height={400}
                   style={{
                     width: '100%',
                     height: '320px',

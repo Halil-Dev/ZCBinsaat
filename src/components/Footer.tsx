@@ -18,10 +18,13 @@ export default function Footer({ settings }: FooterProps) {
 
   const { setLanguage, t } = useLanguage();
 
-  const handleLangChange = (lang: SupportedLanguages, e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleLangChange = (lang: SupportedLanguages) => {
     setLanguage(lang);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenCookiePreferences = () => {
+    window.dispatchEvent(new Event('zcb:open-cookie-consent'));
   };
 
   const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
@@ -35,6 +38,14 @@ export default function Footer({ settings }: FooterProps) {
     }
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -42,7 +53,7 @@ export default function Footer({ settings }: FooterProps) {
         {/* Upper footer grid */}
         <div className="footer-top">
           <div className="footer-brand-col">
-            <Link href="/" className="footer-logo">
+            <Link href="/" className="footer-logo" onClick={handleLogoClick}>
               ZCB <span className="logo-accent">{t('companyLogoText')}</span>
             </Link>
             <p>{t('footerDesc')}</p>
@@ -70,6 +81,14 @@ export default function Footer({ settings }: FooterProps) {
               <li><Link href="/kvkk">{t('footerLinkKvkk')}</Link></li>
               <li><Link href="/cerez-politikasi">{t('footerLinkCookies')}</Link></li>
               <li><Link href="/kullanim-kosullari">{t('footerLinkTerms')}</Link></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={handleOpenCookiePreferences}
+                >
+                  {t('cookiePreferencesBtn')}
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -80,18 +99,19 @@ export default function Footer({ settings }: FooterProps) {
           
           <div className="footer-bottom-links">
             {siteData.languages.map((lang) => (
-              <a
+              <button
                 key={lang}
-                href="#"
-                onClick={(e) => handleLangChange(lang, e)}
+                type="button"
+                onClick={() => handleLangChange(lang)}
                 style={{
                   marginRight: '1rem',
                   fontWeight: '700',
-                  fontSize: '0.85rem'
+                  fontSize: '0.85rem',
+                  color: 'inherit',
                 }}
               >
                 {lang}
-              </a>
+              </button>
             ))}
           </div>
         </div>

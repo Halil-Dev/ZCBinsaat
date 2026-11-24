@@ -30,7 +30,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "ZCB İnşaat & Mühendislik | Kocaeli Darıca Lüks Konut Projeleri",
   description: "Kocaeli Darıca'da estetik detaylar ve sarsılmaz mühendislik prensipleriyle yükselen modern, lüks konut projeleri ve satılık daireler.",
-  keywords: ["Kocaeli satılık daire", "Darıca satılık daire", "Lüks konut projesi", "Kocaeli inşaat firmaları", "ZCB İnşaat", "Darıca satılık daire", "ZCB Mühendislik"],
+  keywords: ["Kocaeli satılık daire", "Darıca satılık daire", "Lüks konut projesi", "Kocaeli inşaat firmaları", "ZCB İnşaat", "ZCB Mühendislik"],
   metadataBase: new URL('https://www.zcbinsaat.com'),
   
   openGraph: {

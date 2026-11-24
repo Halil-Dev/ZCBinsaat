@@ -69,8 +69,7 @@ export default function Navbar({ settings }: NavbarProps) {
     return () => document.removeEventListener('mousedown', clickOutside);
   }, []);
 
-  const handleLangChange = (lang: SupportedLanguages, e: React.MouseEvent) => {
-    e.preventDefault();
+  const handleLangChange = (lang: SupportedLanguages) => {
     setLanguage(lang);
     setLangOpen(false);
   };
@@ -104,6 +103,15 @@ export default function Navbar({ settings }: NavbarProps) {
     }
   };
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    closeMenu();
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  };
+
   const pathname = usePathname();
   if (pathname?.startsWith('/zcb-admin-panel')) return null;
 
@@ -122,7 +130,7 @@ export default function Navbar({ settings }: NavbarProps) {
     <>
       <header className={`site-header ${scrolled ? 'scrolled' : ''} ${menuOpen ? 'menu-open' : ''}`}>
         <div className="header-container">
-          <Link href="/" className="logo" onClick={closeMenu}>
+          <Link href="/" className="logo" onClick={handleLogoClick}>
             ZCB <span className="logo-accent">{t('companyLogoText')}</span>
           </Link>
 
@@ -141,14 +149,14 @@ export default function Navbar({ settings }: NavbarProps) {
               </button>
               <div className="lang-dropdown">
                 {siteData.languages.map((lang) => (
-                  <a
+                  <button
                     key={lang}
-                    href="#"
+                    type="button"
                     className={language === lang ? 'active' : ''}
-                    onClick={(e) => handleLangChange(lang, e)}
+                    onClick={() => handleLangChange(lang)}
                   >
                     {lang === 'TR' ? 'Türkçe' : lang === 'EN' ? 'English' : 'Русский'}
-                  </a>
+                  </button>
                 ))}
               </div>
             </div>
@@ -173,7 +181,7 @@ export default function Navbar({ settings }: NavbarProps) {
           <nav className="overlay-nav">
             <ul>
               <li>
-                <Link href="/" className="menu-link" onClick={closeMenu}>
+                <Link href="/" className="menu-link" onClick={handleLogoClick}>
                   {t('menuHome')}
                 </Link>
               </li>
@@ -202,7 +210,9 @@ export default function Navbar({ settings }: NavbarProps) {
 
           <div className="menu-contact-info">
             <h3 className="logo">
-              ZCB <span className="logo-accent">{t('companyLogoText')}</span>
+              <Link href="/" onClick={handleLogoClick} style={{ color: 'inherit', textDecoration: 'none' }}>
+                ZCB <span className="logo-accent">{t('companyLogoText')}</span>
+              </Link>
             </h3>
             <p style={{ marginTop: '2rem' }}>
               <svg style={{ display: 'inline', marginRight: '8px', flexShrink: 0 }} width="16" height="16" fill="var(--color-accent)" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">

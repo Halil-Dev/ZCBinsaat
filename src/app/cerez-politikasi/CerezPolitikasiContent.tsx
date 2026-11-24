@@ -16,26 +16,26 @@ export default function CerezPolitikasiContent({ initialData }: CerezPolitikasiC
     TR: {
       tag: "YASAL",
       title: "Çerez Politikası",
-      subtitle: "Web Sitemizde Kullanılan Çerezler Hakkında Bilgilendirme",
-      p1: "ZCB İnşaat & Mühendislik olarak, web sitemizi ziyaret eden tüm kullanıcılarımızın kullanıcı deneyimini artırmak ve sitemizin verimli çalışmasını sağlamak amacıyla çerezler (cookies) kullanmaktayız.",
-      p2: "Çerezler, ziyaret ettiğiniz web siteleri tarafından bilgisayarınıza veya mobil cihazınıza kaydedilen küçük metin dosyalarıdır. Çerezlerin kullanım amacı; sitenin işlevselliğini geliştirmek, dil tercihlerinizi hatırlamak ve kullanıcı analitiği yapmaktır.",
-      p3: "Çerezleri tarayıcı ayarlarınız üzerinden dilediğiniz gibi engelleyebilir veya silebilirsiniz. Ancak çerezlerin devre dışı bırakılması durumunda sitemizdeki bazı özelliklerin tam olarak çalışmayabileceğini belirtmek isteriz."
+      subtitle: "Web Sitemizde Kullanılan Çerezler ve Yerel Depolama Hakkında Bilgilendirme",
+      p1: "ZCB İnşaat & Mühendislik olarak, web sitemizi ziyaret eden tüm kullanıcılarımızın deneyimini iyileştirmek ve sitenin temel işlevlerini sağlamak amacıyla çerezler ve tarayıcı yerel depolama (localStorage) teknolojileri kullanmaktayız.",
+      p2: "Sitemizde; çerez onay tercihinizi saklamak için 'zcb_cookie_consent' ve seçtiğiniz dil tercihini hatırlamak için 'zcb_lang' yerel depolama anahtarları kullanılmaktadır. Ayrıca iletişim bölümündeki harita gösterimi için Google Maps (üçüncü taraf) ve yazı tipleri için Google Fonts hizmetlerinden yararlanılmaktadır.",
+      p3: "Çerez tercihlerinizi dilediğiniz zaman sayfa altındaki 'Çerez Tercihleri' bağlantısından veya tarayıcı ayarlarınız üzerinden güncelleyebilir, engelleyebilir ya da silebilirsiniz."
     },
     EN: {
       tag: "LEGAL",
       title: "Cookie Policy",
-      subtitle: "Information About Cookies Used on Our Website",
-      p1: "As ZCB Construction & Engineering, we use cookies to improve the user experience of all visitors on our website and to ensure that our site works efficiently.",
-      p2: "Cookies are small text files saved on your computer or mobile device by the websites you visit. The purpose of using cookies is to improve site functionality, remember your language preferences, and perform user analytics.",
-      p3: "You can block or delete cookies as you wish through your browser settings. However, we would like to state that if cookies are disabled, some features on our site may not work fully."
+      subtitle: "Information About Cookies and Local Storage Used on Our Website",
+      p1: "As ZCB Construction & Engineering, we use cookies and browser localStorage technologies to improve user experience and ensure essential functionality on our website.",
+      p2: "Our site uses 'zcb_cookie_consent' to remember your cookie preference and 'zcb_lang' to store your selected language. Additionally, third-party Google Maps (for location display) and Google Fonts (for typography) are used.",
+      p3: "You can update, block, or delete your cookie preferences anytime via the 'Cookie Preferences' link in the footer or through your browser settings."
     },
     RU: {
       tag: "ЮРИДИЧЕСКИЙ",
       title: "Политика Использования Файлов Cookie",
-      subtitle: "Информация о файлах cookie, используемых на нашем веб-сайте",
-      p1: "В компании ZCB Строительство & Инжиниринг мы используем файлы cookie с целью улучшения взаимодействия со всеми пользователями, посещающими наш сайт, и обеспечения его эффективной работы.",
-      p2: "Файлы cookie — это небольшие текстовые файлы, которые сохраняются на вашем компьютере или мобильном устройстве посещаемыми вами веб-сайтами. Цель их использования: улучшение функциональности сайта, запоминание языковых настроек и анализ пользовательских данных.",
-      p3: "Вы можете заблокировать или удалить файлы cookie через настройки своего браузера. Однако обращаем ваше внимание на то, что в случае отключения файлов cookie некоторые функции нашего сайта могут работать некорректно."
+      subtitle: "Информация о файлах cookie и локальном хранилище, используемых на нашем сайте",
+      p1: "В компании ZCB Строительство & Инжиниринг мы используем файлы cookie и технологии локального хранилища браузера (localStorage) для улучшения взаимодействия с пользователями и обеспечения работы основных функций сайта.",
+      p2: "На сайте используются ключи 'zcb_cookie_consent' (для сохранения выбора cookie) и 'zcb_lang' (для сохранения выбранного языка). Кроме того, для отображения карты и шрифтов применяются сторонние сервисы Google Maps и Google Fonts.",
+      p3: "Вы можете в любое время изменить, заблокировать или удалить файлы cookie с помощью ссылки «Настройки Cookie» в нижней части страницы или в настройках браузера."
     }
   };
 

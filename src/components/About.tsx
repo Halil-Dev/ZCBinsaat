@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { urlFor } from '../sanity/lib/client';
 
@@ -78,10 +79,12 @@ export default function About({ data }: AboutProps) {
 
           {/* Right Column: Image and Overlay Banner */}
           <div className="about-image-col" style={{ position: 'relative' }}>
-            <img 
+            <Image 
               src={imageUrl} 
-              alt={overlayTitle} 
-              style={{ width: '100%', objectFit: 'cover', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
+              alt={overlayTitle || 'ZCB İnşaat & Mühendislik'} 
+              width={800}
+              height={600}
+              style={{ width: '100%', height: 'auto', objectFit: 'cover', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
             />
             {/* Engineering standard overlay block */}
             <div 

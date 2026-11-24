@@ -1,11 +1,31 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { siteData } from '../data';
 
 import { submitContactForm } from '../app/actions';
+
+function getSafeGoogleMapsUrl(rawUrl?: string): string {
+  const fallback = siteData.contactInfo.googleMapsIframe;
+  if (!rawUrl) return fallback;
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      parsed.protocol === 'https:' &&
+      (parsed.hostname === 'maps.google.com' ||
+        parsed.hostname === 'www.google.com' ||
+        parsed.hostname.endsWith('.google.com'))
+    ) {
+      return parsed.toString();
+    }
+  } catch {
+    // Geçersiz URL durumunda güvenli varsayılana dön
+  }
+  return fallback;
+}
 
 interface ContactProps {
   settings?: {
@@ -29,13 +49,15 @@ export default function Contact({ settings }: ContactProps) {
   const phoneRaw2 = settings?.phoneRaw2 || siteData.contactInfo.phoneRaw2;
   const email = settings?.email || siteData.contactInfo.email;
   const address = settings?.address || siteData.contactInfo.address;
-  const googleMapsIframe = settings?.googleMapsIframe || siteData.contactInfo.googleMapsIframe;
+  const googleMapsIframe = getSafeGoogleMapsUrl(settings?.googleMapsIframe);
 
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     message: '',
+    kvkkAccepted: false,
+    marketingAccepted: false,
     website: '' // Bot honeypot
   });
   const [sending, setSending] = useState(false);
@@ -43,6 +65,11 @@ export default function Contact({ settings }: ContactProps) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: checked }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -55,6 +82,23 @@ export default function Contact({ settings }: ContactProps) {
       return;
     }
 
+    const phoneRegex = /^[+\d\s()-]{7,25}$/;
+    if (!phoneRegex.test(formData.phone.trim())) {
+      showToast(t('formErrorTitle'), t('formPhoneError'), true);
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email.trim())) {
+      showToast(t('formErrorTitle'), t('formEmailError'), true);
+      return;
+    }
+
+    if (!formData.kvkkAccepted) {
+      showToast(t('formErrorTitle'), t('formKvkkError'), true);
+      return;
+    }
+
     setSending(true);
 
     try {
@@ -63,6 +107,8 @@ export default function Contact({ settings }: ContactProps) {
         phone: formData.phone,
         email: formData.email,
         message: formData.message,
+        kvkkAccepted: formData.kvkkAccepted,
+        marketingAccepted: formData.marketingAccepted,
         honeypot: formData.website,
       });
       if (result.success) {
@@ -72,6 +118,8 @@ export default function Contact({ settings }: ContactProps) {
           phone: '',
           email: '',
           message: '',
+          kvkkAccepted: false,
+          marketingAccepted: false,
           website: ''
         });
       } else {
@@ -243,11 +291,67 @@ export default function Contact({ settings }: ContactProps) {
                   <label>{t('contactLabelMessage')}</label>
                 </div>
 
+                {/* KVKK & İYS Onay Kutuları */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  <label
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.65rem',
+                      fontSize: '0.85rem',
+                      lineHeight: '1.5',
+                      color: 'var(--color-grey)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      name="kvkkAccepted"
+                      checked={formData.kvkkAccepted}
+                      onChange={handleCheckboxChange}
+                      required
+                      style={{ marginTop: '0.2rem', width: '16px', height: '16px', flexShrink: 0, accentColor: 'var(--color-accent)' }}
+                    />
+                    <span>
+                      <Link
+                        href="/kvkk"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ color: 'var(--color-dark)', fontWeight: 600, textDecoration: 'underline' }}
+                      >
+                        {t('contactKvkkLink')}
+                      </Link>
+                      {t('contactKvkkText')} <span style={{ color: '#ef4444' }}>*</span>
+                    </span>
+                  </label>
+
+                  <label
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '0.65rem',
+                      fontSize: '0.85rem',
+                      lineHeight: '1.5',
+                      color: 'var(--color-grey)',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      name="marketingAccepted"
+                      checked={formData.marketingAccepted}
+                      onChange={handleCheckboxChange}
+                      style={{ marginTop: '0.2rem', width: '16px', height: '16px', flexShrink: 0, accentColor: 'var(--color-accent)' }}
+                    />
+                    <span>{t('contactMarketingText')}</span>
+                  </label>
+                </div>
+
                 <button 
                   type="submit" 
                   className="btn btn-primary btn-block btn-glow"
                   disabled={sending}
-                  style={{ marginTop: '1rem' }}
+                  style={{ marginTop: '0.5rem' }}
                 >
                   {sending ? t('contactBtnSending') : t('contactBtnSend')}
                 </button>

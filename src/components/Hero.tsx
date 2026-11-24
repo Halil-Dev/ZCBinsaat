@@ -49,10 +49,10 @@ export default function Hero({ slides }: HeroProps) {
   }, [slides, language, t, th]);
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
 
   const timerRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const duration = 6000; // 6 seconds per slide
 
   const startSlider = useCallback(() => {
@@ -63,13 +63,17 @@ export default function Hero({ slides }: HeroProps) {
       if (startTimeRef.current === null) return;
       const elapsed = performance.now() - startTimeRef.current;
       const pct = Math.min((elapsed / duration) * 100, 100);
-      setProgress(pct);
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
 
       if (elapsed < duration) {
         timerRef.current = requestAnimationFrame(updateProgress);
       } else {
+        if (progressBarRef.current) {
+          progressBarRef.current.style.width = '0%';
+        }
         setCurrentIndex((prevIndex) => (prevIndex + 1) % activeSlides.length);
-        setProgress(0);
       }
     };
 
@@ -84,13 +88,13 @@ export default function Hero({ slides }: HeroProps) {
   }, [currentIndex, startSlider]);
 
   const handlePrev = () => {
+    if (progressBarRef.current) progressBarRef.current.style.width = '0%';
     setCurrentIndex((prevIndex) => (prevIndex - 1 + activeSlides.length) % activeSlides.length);
-    setProgress(0);
   };
 
   const handleNext = () => {
+    if (progressBarRef.current) progressBarRef.current.style.width = '0%';
     setCurrentIndex((prevIndex) => (prevIndex + 1) % activeSlides.length);
-    setProgress(0);
   };
 
   const handleAnchorClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -165,7 +169,7 @@ export default function Hero({ slides }: HeroProps) {
             {String(currentIndex + 1).padStart(2, '0')} / {String(activeSlides.length).padStart(2, '0')}
           </span>
           <div className="progress-bar-bg">
-            <div className="progress-bar-fill" style={{ width: `${progress}%` }}></div>
+            <div ref={progressBarRef} className="progress-bar-fill" style={{ width: '0%' }}></div>
           </div>
         </div>
 

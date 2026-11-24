@@ -14,10 +14,20 @@ export default function CookieConsent() {
   useEffect(() => {
     setMounted(true);
     const stored = localStorage.getItem(CONSENT_KEY);
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (!stored) {
-      const timer = setTimeout(() => setVisible(true), 900);
-      return () => clearTimeout(timer);
+      timer = setTimeout(() => setVisible(true), 900);
     }
+
+    const handleOpenPreferences = () => {
+      setVisible(true);
+    };
+    window.addEventListener('zcb:open-cookie-consent', handleOpenPreferences);
+
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('zcb:open-cookie-consent', handleOpenPreferences);
+    };
   }, []);
 
   const handleAcceptAll = () => {

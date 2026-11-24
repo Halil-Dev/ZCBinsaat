@@ -323,8 +323,11 @@ button {
     transform: translateY(0);
 }
 
-.lang-dropdown a {
+.lang-dropdown a,
+.lang-dropdown button {
     display: block;
+    width: 100%;
+    text-align: left;
     padding: 0.6rem 1.5rem;
     color: #a5a9b4;
     font-family: var(--font-heading);
@@ -333,11 +336,13 @@ button {
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.lang-dropdown a:last-child {
+.lang-dropdown a:last-child,
+.lang-dropdown button:last-child {
     border-bottom: none;
 }
 
-.lang-dropdown a:hover, .lang-dropdown a.active {
+.lang-dropdown a:hover, .lang-dropdown a.active,
+.lang-dropdown button:hover, .lang-dropdown button.active {
     color: var(--color-accent);
     background-color: rgba(255, 255, 255, 0.03);
 }
@@ -1807,13 +1812,18 @@ button {
     gap: 0.75rem;
 }
 
-.footer-links-col a {
+.footer-links-col a,
+.footer-links-col button {
     color: #a5a9b4;
     font-size: 0.9rem;
+    font-weight: 400;
     transition: var(--transition-fast);
+    text-align: left;
+    padding: 0;
 }
 
-.footer-links-col a:hover {
+.footer-links-col a:hover,
+.footer-links-col button:hover {
     color: var(--color-accent);
     padding-left: 5px;
 }
@@ -1833,11 +1843,14 @@ button {
     gap: 0.75rem;
 }
 
-.footer-bottom-links a {
+.footer-bottom-links a,
+.footer-bottom-links button {
     color: #a5a9b4;
+    transition: var(--transition-fast);
 }
 
-.footer-bottom-links a:hover {
+.footer-bottom-links a:hover,
+.footer-bottom-links button:hover {
     color: var(--color-accent);
 }
 

@@ -16,29 +16,29 @@ export default function KvkkContent({ initialData }: KvkkContentProps) {
     TR: {
       tag: "YASAL",
       title: "KVKK Aydınlatma Metni",
-      subtitle: "Kişisel Verilerin Korunması Kanunu",
+      subtitle: "6698 Sayılı Kişisel Verilerin Korunması Kanunu",
       intro: "ZCB İnşaat & Mühendislik olarak kişisel verilerinizin güvenliği hususuna azami hassasiyet göstermekteyiz.",
-      p1: "Bu bilinçle, şirketimiz ile ilişkili tüm şahıslara ait her türlü kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu'na ('KVKK') uygun olarak işlenmesine ve muhafaza edilmesine büyük önem vermekteyiz.",
-      p2: "Kişisel verileriniz, şirketimiz tarafından sunulan konut projeleri, mühendislik hizmetleri ve ticari faaliyetlerin yürütülmesi süreçlerinde; yasal yükümlülüklerin yerine getirilmesi, taleplerinizin yanıtlanması ve sözleşme süreçlerinin yönetilmesi amaçlarıyla KVKK kapsamında işlenmektedir.",
-      p3: "Kanun uyarınca verilerinizin silinmesini, düzeltilmesini isteme ve veri işleme süreçleri hakkında bilgi talep etme haklarına sahipsiniz. Başvurularınızı yazılı olarak şirket adresimize iletebilirsiniz."
+      p1: "Bu bilinçle, şirketimiz ile ilişkili tüm şahıslara ait her türlü kişisel verilerin 6698 sayılı Kişisel Verilerin Korunması Kanunu'na ('KVKK') uygun olarak işlenmesine ve muhafaza edilmesine büyük önem vermekteyiz. İletişim ve bilgi istek formları aracılığıyla Ad-Soyad, Telefon Numarası, E-Posta Adresi ve Mesaj içeriği bilgileriniz toplanmaktadır.",
+      p2: "Kişisel verileriniz; konut projelerimiz hakkında bilgi taleplerinizin yanıtlanması, teklif ve randevu süreçlerinin yürütülmesi ve açık rızanız bulunması halinde ticari elektronik ileti gönderilmesi amaçlarıyla KVKK m.5/2 (sözleşmenin kurulması/ifası, meşru menfaat) ve m.5/1 (açık rıza) hukuki sebeplerine dayanılarak işlenmektedir. Form kayıtları ile harita/yazı tipi hizmetleri kapsamında Google (Google Sheets, Google Maps, Google Fonts) altyapısı kullanılabilmekte olup, verileriniz yalnızca amaçla sınırlı olarak saklanmaktadır.",
+      p3: "KVKK'nın 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme haklarına sahipsiniz. Başvurularınızı yazılı olarak şirket adresimize (Bayramoğlu, Fatih Sultan Mehmet Cd. No:142-1, 41700 Darıca/Kocaeli) veya elektronik posta yoluyla info@zcbinsaat.com adresine iletebilirsiniz."
     },
     EN: {
       tag: "LEGAL",
       title: "KVKK Clarification Text",
-      subtitle: "Personal Data Protection Law",
+      subtitle: "Personal Data Protection Law No. 6698",
       intro: "As ZCB Construction & Engineering, we attach maximum sensitivity to the security of your personal data.",
-      p1: "With this awareness, we place great importance on processing and preserving all kinds of personal data belonging to all persons associated with our company in accordance with the Law on Protection of Personal Data No. 6698 ('KVKK').",
-      p2: "Your personal data is processed by our company within the scope of KVKK for the purposes of performing residential projects, engineering services, executing commercial activities, fulfilling legal obligations, answering requests, and managing contract processes.",
-      p3: "Under the law, you have the right to request deletion, correction of your data, and information about data processing. You can send your applications in writing to our corporate address."
+      p1: "We place great importance on processing and preserving personal data in accordance with Law No. 6698 ('KVKK'). Through our contact and information request forms, we collect your Full Name, Phone Number, Email Address, and Message content.",
+      p2: "Your personal data is processed under KVKK Art. 5/2 and Art. 5/1 for responding to your project inquiries, managing quotation/appointment processes, and sending commercial communications if you have given explicit consent. Google services (Google Sheets, Google Maps, Google Fonts) may be used for form storage, map display, and typography.",
+      p3: "Under Art. 11 of KVKK, you have the right to request information, correction, or deletion of your personal data. You can submit your requests in writing to Bayramoğlu, Fatih Sultan Mehmet Cd. No:142-1, 41700 Darıca/Kocaeli or via email to info@zcbinsaat.com."
     },
     RU: {
       tag: "ЮРИДИЧЕСКИЙ",
       title: "Политика Конфиденциальности (KVKK)",
-      subtitle: "Закон об охране персональных данных",
+      subtitle: "Закон об охране персональных данных № 6698",
       intro: "ZCB Строительство & Инжиниринг с максимальной ответственностью относится к безопасности ваших персональных данных.",
-      p1: "С этим пониманием мы придаем большое значение обработке и сохранению всех видов персональных данных, принадлежащих всем лицам, связанным с нашей компанией, в соответствии с Законом об охране персональных данных № 6698 (KVKK).",
-      p2: "Ваши персональные данные обрабатываются нашей компанией в рамках KVKK для целей реализации жилищных проектов, инженерных услуг, ведения коммерческой деятельности, выполнения юридических обязательств, ответов на запросы и управления контрактными процессами.",
-      p3: "В соответствии с законом вы имеете право потребовать удаления, исправления ваших данных и информации об их обработке. Вы можете направить свои заявления в письменном виде по нашему юридическому адресу."
+      p1: "Мы уделяем особое внимание обработке и защите персональных данных в соответствии с Законом № 6698 (KVKK). Через формы обратной связи собираются ваше имя и фамилия, номер телефона, адрес электронной почты и текст сообщения.",
+      p2: "Ваши данные обрабатываются на основании ст. 5/2 и ст. 5/1 KVKK для ответа на запросы о проектах, подготовки предложений и отправки коммерческих уведомлений (при наличии вашего согласия). Для обработки форм, отображения карт и шрифтов могут использоваться сервисы Google (Google Sheets, Google Maps, Google Fonts).",
+      p3: "В соответствии со ст. 11 KVKK вы имеете право запросить информацию, исправление или удаление ваших данных. Запросы можно направить письменно по адресу Bayramoğlu, Fatih Sultan Mehmet Cd. No:142-1, 41700 Darıca/Kocaeli или по электронной почте info@zcbinsaat.com."
     }
   };
 

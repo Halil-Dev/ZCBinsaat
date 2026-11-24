@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { urlFor } from '../sanity/lib/client';
 import { projectId, dataset } from '../sanity/env';
@@ -88,10 +89,12 @@ export default function Catalog({ catalogs }: CatalogProps) {
                 <div key={item._id} className="catalog-card">
                   {/* Cover Image */}
                   <div className="catalog-card-image">
-                    <img
+                    <Image
                       src={coverUrl}
-                      alt={title}
-                      loading="lazy"
+                      alt={title || 'ZCB İnşaat Katalog'}
+                      width={600}
+                      height={400}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                     <div className="catalog-card-overlay">
                       {pdfUrl && (
