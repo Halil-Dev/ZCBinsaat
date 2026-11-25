@@ -39,4 +39,23 @@ export default defineType({
       type: 'string',
     }),
   ],
+  preview: {
+    select: {
+      title: 'titleTR',
+      subtitle: 'category',
+      media: 'image',
+    },
+    prepare({ title, subtitle, media }) {
+      const categoryLabels: Record<string, string> = {
+        exterior: 'Dış Mimari',
+        interior: 'İç Mekan',
+        social: 'Sosyal Alanlar',
+      }
+      return {
+        title: title || 'Galeri Görseli',
+        subtitle: categoryLabels[subtitle] || subtitle,
+        media,
+      }
+    },
+  },
 })

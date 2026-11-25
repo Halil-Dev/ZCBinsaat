@@ -126,4 +126,10 @@ export default defineType({
       type: 'text',
     }),
   ],
+  preview: {
+    select: {
+      title: 'titleTR',
+      subtitle: 'slug.current',
+    },
+  },
 })

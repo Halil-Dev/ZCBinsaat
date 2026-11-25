@@ -57,4 +57,11 @@ export default defineType({
       type: 'text',
     }),
   ],
+  preview: {
+    select: {
+      title: 'titleTR',
+      subtitle: 'tagTR',
+      media: 'image',
+    },
+  },
 })
