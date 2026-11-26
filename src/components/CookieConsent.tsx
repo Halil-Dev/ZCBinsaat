@@ -32,12 +32,13 @@ export default function CookieConsent() {
 
   const handleAcceptAll = () => {
     localStorage.setItem(CONSENT_KEY, 'accepted');
+    window.dispatchEvent(new CustomEvent('zcb:cookie-consent-updated', { detail: 'accepted' }));
     setVisible(false);
-    // İleride Google Analytics vb. scriptleri burada tetikleyebilirsiniz
   };
 
   const handleRejectNonEssential = () => {
     localStorage.setItem(CONSENT_KEY, 'rejected');
+    window.dispatchEvent(new CustomEvent('zcb:cookie-consent-updated', { detail: 'rejected' }));
     setVisible(false);
   };
 

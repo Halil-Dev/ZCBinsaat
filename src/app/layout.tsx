@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { ToastProvider } from "@/context/ToastContext";
 import CookieConsentWrapper from "@/components/CookieConsentWrapper";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -80,6 +81,7 @@ export default async function RootLayout({
             </main>
             <Footer settings={settings} />
             <CookieConsentWrapper />
+            <GoogleAnalytics />
           </ToastProvider>
         </LanguageProvider>
       </body>
