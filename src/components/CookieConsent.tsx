@@ -9,10 +9,8 @@ const CONSENT_KEY = 'zcb_cookie_consent';
 export default function CookieConsent() {
   const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     const stored = localStorage.getItem(CONSENT_KEY);
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (!stored) {
@@ -42,7 +40,7 @@ export default function CookieConsent() {
     setVisible(false);
   };
 
-  if (!mounted || !visible) return null;
+  if (!visible) return null;
 
   return (
     <>

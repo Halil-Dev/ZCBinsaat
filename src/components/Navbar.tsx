@@ -43,19 +43,20 @@ export default function Navbar({ settings }: NavbarProps) {
       }
     };
 
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
     // Eğer sayfa doğrudan #hash ile açıldıysa, ilgili bölüme kaydıktan sonra URL'i temizle
+    let timer: ReturnType<typeof setTimeout> | undefined;
     if (window.location.hash) {
-      const timer = setTimeout(() => {
+      timer = setTimeout(() => {
         window.history.replaceState(null, '', window.location.pathname);
       }, 800);
-      return () => {
-        clearTimeout(timer);
-        window.removeEventListener('scroll', handleScroll);
-      };
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   // Close language dropdown if clicked outside
@@ -242,10 +243,18 @@ export default function Navbar({ settings }: NavbarProps) {
             </p>
 
             <div className="menu-socials">
-              <a href={instagram} target="_blank" rel="noopener noreferrer">IG</a>
-              <a href={facebook} target="_blank" rel="noopener noreferrer">FB</a>
-              <a href={linkedin} target="_blank" rel="noopener noreferrer">LN</a>
-              <a href={youtube} target="_blank" rel="noopener noreferrer">YT</a>
+              {instagram && instagram !== '#' && (
+                <a href={instagram} target="_blank" rel="noopener noreferrer">IG</a>
+              )}
+              {facebook && facebook !== '#' && (
+                <a href={facebook} target="_blank" rel="noopener noreferrer">FB</a>
+              )}
+              {linkedin && linkedin !== '#' && (
+                <a href={linkedin} target="_blank" rel="noopener noreferrer">LN</a>
+              )}
+              {youtube && youtube !== '#' && (
+                <a href={youtube} target="_blank" rel="noopener noreferrer">YT</a>
+              )}
             </div>
           </div>
         </div>

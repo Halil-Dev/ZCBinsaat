@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 
 const ContentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.sanity.io",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.sanity.io https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://cdn.sanity.io https://*.googleapis.com https://*.gstatic.com",
+  "img-src 'self' data: blob: https://cdn.sanity.io https://*.googleapis.com https://*.gstatic.com https://*.google-analytics.com https://*.googletagmanager.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "frame-src 'self' https://maps.google.com https://www.google.com",
-  "connect-src 'self' https://*.sanity.io wss://*.sanity.io",
+  "connect-src 'self' https://*.sanity.io wss://*.sanity.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

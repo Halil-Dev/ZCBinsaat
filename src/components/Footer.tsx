@@ -14,9 +14,9 @@ interface FooterProps {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function Footer({ settings }: FooterProps) {
   const pathname = usePathname();
-  if (pathname?.startsWith('/zcb-admin-panel')) return null;
-
   const { setLanguage, t } = useLanguage();
+
+  if (pathname?.startsWith('/zcb-admin-panel')) return null;
 
   const handleLangChange = (lang: SupportedLanguages) => {
     setLanguage(lang);

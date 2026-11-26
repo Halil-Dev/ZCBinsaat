@@ -272,10 +272,12 @@ export default function Gallery({ items }: GalleryProps) {
 
           {/* Center Contents */}
           <div className="lightbox-content" style={{ maxWidth: '80%', maxHeight: '75%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <img 
-              src={activeLightboxItem.image} 
-              alt={activeLightboxItem.translations[language].title}
-              style={{ maxWidth: '100%', maxHeight: '65vh', objectFit: 'contain', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' }}
+            <Image
+              src={activeLightboxItem.image}
+              alt={activeLightboxItem.translations[language].title || 'ZCB İnşaat Galeri'}
+              width={1600}
+              height={1066}
+              style={{ maxWidth: '100%', maxHeight: '65vh', width: 'auto', height: 'auto', objectFit: 'contain', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' }}
             />
             
             {/* Specs at the bottom */}
