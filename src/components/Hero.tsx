@@ -169,7 +169,7 @@ export default function Hero({ slides }: HeroProps) {
               />
             </div>
             {/* Overlay background filter */}
-            <div className="menu-bg-accent" style={{ opacity: 0.4, transform: 'none' }}></div>
+            <div className="hero-overlay" aria-hidden="true"></div>
             <div className="slide-content-wrapper">
               <div className="slide-content">
                 <span className="slide-tag">{slide.tag}</span>
