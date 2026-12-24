@@ -38,13 +38,13 @@ export default function LegalPageView({
   const p3 = initialData?.[`p3${language}`] || initialData?.p3TR || active.p3;
 
   return (
-    <section className="sec-padding bg-dark text-white" style={{ minHeight: '85vh', paddingTop: '10rem' }}>
+    <section className="sec-padding bg-dark text-white legal-page">
       <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
         <span className="section-tag" style={{ color: 'var(--color-accent)' }}>{tag}</span>
-        <h1 className="section-title text-white" style={{ fontSize: '3rem', marginTop: '1rem', marginBottom: '1.5rem' }}>
+        <h1 className="section-title text-white legal-page-title">
           {title}
         </h1>
-        <h2 style={{ fontSize: '1.4rem', color: 'var(--color-accent)', marginBottom: '2.5rem', fontWeight: '500' }}>
+        <h2 className="legal-page-subtitle">
           {subtitle}{intro ? ` — ${intro}` : ''}
         </h2>
         <div style={{ lineHeight: '1.9', fontSize: '1.1rem', color: '#a5a9b4', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>

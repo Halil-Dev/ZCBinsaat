@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { siteData, LanguageDictionary } from '../data';
@@ -17,6 +17,7 @@ export default function Gallery({ items }: GalleryProps) {
   const { language, t } = useLanguage();
   const [filter, setFilter] = useState<Category>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   // Map Sanity gallery items or fall back to static data
   const activeItems = useMemo(() => {
@@ -102,11 +103,13 @@ export default function Gallery({ items }: GalleryProps) {
     );
   }, [lightboxIndex, filteredItems.length]);
 
-  // Keyboard navigation and body scroll lock for Lightbox
+  // Keyboard navigation and iOS-safe body scroll lock for Lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
 
-    const previousOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -121,10 +124,30 @@ export default function Gallery({ items }: GalleryProps) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = previousOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [lightboxIndex, handleNext, handlePrev]);
+
+  const handleLightboxTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleLightboxTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!touchStartRef.current || filteredItems.length <= 1) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
+  };
 
   const activeLightboxItem =
     lightboxIndex !== null ? filteredItems[lightboxIndex] ?? null : null;
@@ -252,6 +275,8 @@ export default function Gallery({ items }: GalleryProps) {
           <div
             className="lightbox-content"
             onClick={(e) => e.stopPropagation()}
+            onTouchStart={handleLightboxTouchStart}
+            onTouchEnd={handleLightboxTouchEnd}
           >
             <Image
               src={activeLightboxItem.fullImage}
@@ -259,7 +284,7 @@ export default function Gallery({ items }: GalleryProps) {
               width={1600}
               height={1066}
               sizes="90vw"
-              style={{ maxWidth: '100%', maxHeight: '65vh', width: 'auto', height: 'auto', objectFit: 'contain' }}
+              style={{ maxWidth: '100%', maxHeight: '60dvh', width: 'auto', height: 'auto', objectFit: 'contain' }}
             />
 
             {/* Specs at the bottom */}
@@ -273,6 +298,30 @@ export default function Gallery({ items }: GalleryProps) {
               <div className="lightbox-counter">
                 {String(lightboxIndex + 1).padStart(2, '0')} / {String(filteredItems.length).padStart(2, '0')}
               </div>
+              {filteredItems.length > 1 && (
+                <div className="lightbox-mobile-nav">
+                  <button
+                    type="button"
+                    className="lightbox-mobile-btn"
+                    aria-label="Önceki görsel"
+                    onClick={handlePrev}
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M15 19L8 12L15 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    className="lightbox-mobile-btn"
+                    aria-label="Sonraki görsel"
+                    onClick={handleNext}
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

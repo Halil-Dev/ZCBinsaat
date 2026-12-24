@@ -216,7 +216,7 @@ export default function Contact({ settings }: ContactProps) {
                   <h4 style={{ fontSize: '0.85rem', color: '#a5a9b4', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: '0.35rem' }}>
                     {t('contactLabelAddressTitle')}
                   </h4>
-                  <p style={{ color: 'var(--color-white)', fontWeight: '600', margin: 0 }}>
+                  <p style={{ color: 'var(--color-white)', fontWeight: '600', margin: 0, overflowWrap: 'anywhere' }}>
                     {address}
                   </p>
                 </div>
@@ -265,7 +265,7 @@ export default function Contact({ settings }: ContactProps) {
                   </h4>
                   <a
                     href={`mailto:${email}`}
-                    style={{ color: 'var(--color-white)', fontWeight: '600' }}
+                    style={{ color: 'var(--color-white)', fontWeight: '600', overflowWrap: 'anywhere' }}
                     onClick={() => trackEvent('contact_email_click', { location: 'contact' })}
                   >
                     {email}
@@ -320,6 +320,7 @@ export default function Contact({ settings }: ContactProps) {
                     id="contact-name"
                     type="text"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder=" "
@@ -340,6 +341,8 @@ export default function Contact({ settings }: ContactProps) {
                     id="contact-phone"
                     type="tel"
                     name="phone"
+                    autoComplete="tel"
+                    inputMode="tel"
                     value={formData.phone}
                     onChange={handleChange}
                     placeholder=" "
@@ -360,6 +363,8 @@ export default function Contact({ settings }: ContactProps) {
                     id="contact-email"
                     type="email"
                     name="email"
+                    autoComplete="email"
+                    inputMode="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder=" "

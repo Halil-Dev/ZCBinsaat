@@ -83,10 +83,10 @@ export default function VizyonMisyonContent({ initialData }: VizyonMisyonContent
   })) || active.values;
 
   return (
-    <section className="sec-padding bg-dark text-white" style={{ minHeight: '85vh', paddingTop: '10rem' }}>
+    <section className="sec-padding bg-dark text-white legal-page">
       <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
         <span className="section-tag" style={{ color: 'var(--color-accent)' }}>{tag}</span>
-        <h1 className="section-title text-white" style={{ fontSize: '3rem', marginTop: '1rem', marginBottom: '1.5rem' }}>
+        <h1 className="section-title text-white legal-page-title">
           {title}
         </h1>
 

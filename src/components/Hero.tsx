@@ -61,6 +61,7 @@ export default function Hero({ slides }: HeroProps) {
   const timerRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const duration = 6000;
 
   const startSlider = useCallback(() => {
@@ -124,8 +125,32 @@ export default function Hero({ slides }: HeroProps) {
     }
   };
 
+  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    if (!touchStartRef.current || activeSlides.length <= 1) return;
+    const touch = e.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - touchStartRef.current.x;
+    const dy = touch.clientY - touchStartRef.current.y;
+    touchStartRef.current = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) handleNext();
+      else handlePrev();
+    }
+  };
+
   return (
-    <section className="hero-section">
+    <section
+      className="hero-section"
+      style={{ touchAction: 'pan-y' }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       <div className="slider-container">
         {activeSlides.map((slide, index) => (
           <div

@@ -31,18 +31,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     <ToastContext.Provider value={{ showToast }}>
       {children}
       {/* Toast Render Area */}
-      <div 
-        style={{
-          position: 'fixed',
-          bottom: '2rem',
-          right: '2rem',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1rem',
-          zIndex: 9999,
-          pointerEvents: 'none'
-        }}
-      >
+      <div className="toast-container">
         {toasts.map((toast) => (
           <div
             key={toast.id}

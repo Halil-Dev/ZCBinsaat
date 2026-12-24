@@ -15,24 +15,12 @@ export default function Error({
   }, [error]);
 
   return (
-    <section
-      className="sec-padding bg-dark text-white"
-      style={{
-        minHeight: '85vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingTop: '8rem',
-      }}
-    >
+    <section className="sec-padding bg-dark text-white status-page">
       <div className="container text-center" style={{ maxWidth: '640px' }}>
         <span className="section-tag" style={{ color: 'var(--color-accent)' }}>
           HATA
         </span>
-        <h1
-          className="section-title text-white"
-          style={{ fontSize: '2.75rem', marginBottom: '1.25rem' }}
-        >
+        <h1 className="section-title text-white legal-page-title">
           Beklenmeyen Bir Hata Oluştu
         </h1>
         <p
