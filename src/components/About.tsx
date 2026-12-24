@@ -41,7 +41,7 @@ export default function About({ data }: AboutProps) {
   return (
     <section id="about" className="sec-padding">
       <div className="container">
-        <div className="about-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
+        <div className="about-grid">
 
           {/* Left Column: Text Content */}
           <div className="about-content-col">
@@ -55,21 +55,21 @@ export default function About({ data }: AboutProps) {
             </p>
 
             {/* Stats Block */}
-            <div className="about-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '2rem' }}>
+            <div className="about-stats">
               <div className="stat-item">
-                <span className="stat-num" style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-accent)', display: 'block' }}>{statExperienceVal}</span>
+                <span className="stat-num">{statExperienceVal}</span>
                 <span className="stat-label" style={{ fontSize: '0.85rem', color: 'var(--color-grey)', textTransform: 'uppercase', fontWeight: '600' }}>
                   {statExperienceLabel}
                 </span>
               </div>
               <div className="stat-item">
-                <span className="stat-num" style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-accent)', display: 'block' }}>{statFamiliesVal}</span>
+                <span className="stat-num">{statFamiliesVal}</span>
                 <span className="stat-label" style={{ fontSize: '0.85rem', color: 'var(--color-grey)', textTransform: 'uppercase', fontWeight: '600' }}>
                   {statFamiliesLabel}
                 </span>
               </div>
               <div className="stat-item">
-                <span className="stat-num" style={{ fontSize: '2.5rem', fontWeight: '800', color: 'var(--color-accent)', display: 'block' }}>{statDeliveryVal}</span>
+                <span className="stat-num">{statDeliveryVal}</span>
                 <span className="stat-label" style={{ fontSize: '0.85rem', color: 'var(--color-grey)', textTransform: 'uppercase', fontWeight: '600' }}>
                   {statDeliveryLabel}
                 </span>
@@ -87,19 +87,7 @@ export default function About({ data }: AboutProps) {
               sizes="(max-width: 992px) 100vw, 50vw"
               style={{ width: '100%', height: 'auto', objectFit: 'cover', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
             />
-            <div
-              className="about-image-overlay"
-              style={{
-                position: 'absolute',
-                bottom: '-2rem',
-                left: '2rem',
-                right: '2rem',
-                backgroundColor: 'var(--color-dark)',
-                color: 'var(--color-white)',
-                padding: '2rem',
-                boxShadow: '0 15px 35px rgba(0,0,0,0.2)'
-              }}
-            >
+            <div className="about-image-overlay">
               <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem', color: 'var(--color-white)' }}>
                 {overlayTitle}
               </h3>

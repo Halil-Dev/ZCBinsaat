@@ -194,7 +194,7 @@ export default function Contact({ settings }: ContactProps) {
   return (
     <section id="contact" className="sec-padding bg-dark text-white" style={{ position: 'relative' }}>
       <div className="container">
-        <div className="contact-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '6rem' }}>
+        <div className="contact-grid">
 
           {/* Left Column: Contact Details & Map */}
           <div className="contact-info-col">
@@ -293,7 +293,7 @@ export default function Contact({ settings }: ContactProps) {
 
           {/* Right Column: Info Request Form */}
           <div className="contact-form-col" style={{ display: 'flex', alignItems: 'center' }}>
-            <div className="form-wrapper" style={{ backgroundColor: 'var(--color-white)', padding: '3.5rem', boxShadow: '0 20px 50px rgba(0,0,0,0.15)', width: '100%' }}>
+            <div className="form-wrapper" style={{ width: '100%' }}>
               <h3 style={{ fontSize: '1.75rem', color: 'var(--color-dark)', marginBottom: '0.75rem', fontWeight: '700' }}>
                 {t('contactFormTitle')}
               </h3>

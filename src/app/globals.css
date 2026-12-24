@@ -195,6 +195,29 @@ button {
     border: 1px solid var(--color-accent);
 }
 
+.btn-outline {
+    background-color: transparent;
+    color: var(--color-white);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.btn-block {
+    display: flex;
+    width: 100%;
+}
+
+/* Prevent horizontal overflow inside flex/grid items */
+.about-grid > *,
+.contact-grid > *,
+.catalog-grid > *,
+.gallery-grid > *,
+.footer-top > *,
+.menu-content > * {
+    min-width: 0;
+}
+
 @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover {
         background-color: var(--color-accent-hover);
@@ -299,6 +322,7 @@ button {
     font-weight: 700;
     letter-spacing: 0.05em;
     color: var(--color-white);
+    min-width: 0;
 }
 
 .logo-accent {
@@ -497,11 +521,8 @@ button {
 }
 
 .menu-bg-accent {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    position: fixed;
+    inset: 0;
     background-color: rgba(46, 48, 59, 0.98);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
@@ -985,6 +1006,17 @@ button {
     position: relative;
     z-index: 2;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.about-image-overlay {
+    position: absolute;
+    bottom: -2rem;
+    left: 2rem;
+    right: 2rem;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
 
 .image-overlay-card {
@@ -1870,6 +1902,8 @@ button {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        flex: 1 1 auto;
+        min-width: 0;
     }
     .nav-actions {
         gap: 0.65rem;
@@ -1883,12 +1917,29 @@ button {
         height: auto;
         min-height: 100svh;
         min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+    }
+    .slider-container {
+        position: relative;
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        height: auto;
     }
     .slide {
+        position: relative;
+        grid-area: 1 / 1;
+        height: auto;
+        min-height: 100%;
         align-items: flex-start;
+        pointer-events: none;
+    }
+    .slide.active {
+        pointer-events: auto;
     }
     .slide-content-wrapper {
-        padding: calc(var(--header-height) + env(safe-area-inset-top) + 2.5rem) 1.25rem 9.5rem;
+        padding: calc(var(--header-height) + env(safe-area-inset-top) + 2rem) max(1.25rem, env(safe-area-inset-right)) 9.5rem max(1.25rem, env(safe-area-inset-left));
     }
     .slide-title {
         font-size: 2.15rem;
@@ -1936,17 +1987,20 @@ button {
         font-size: 1.85rem !important;
     }
     .about-image-overlay {
-        position: relative !important;
-        bottom: 0 !important;
-        left: 0 !important;
-        right: 0 !important;
-        margin-top: 1.5rem !important;
-        padding: 1.5rem !important;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        margin-top: 1.5rem;
+        padding: 1.5rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     }
     .catalog-grid {
         grid-template-columns: 1fr !important;
         gap: 1.5rem !important;
+    }
+    .catalog-card-body {
+        padding: 1.35rem;
     }
     .catalog-download-btn {
         min-height: 44px;
@@ -1987,7 +2041,7 @@ button {
         margin-top: 2.5rem;
     }
     .form-wrapper {
-        padding: 2rem 1.5rem !important;
+        padding: 1.75rem 1.25rem;
     }
     .footer-top {
         grid-template-columns: 1fr;
@@ -1997,6 +2051,7 @@ button {
     .footer-links-col button {
         display: inline-flex;
         align-items: center;
+        min-width: 44px;
         min-height: 44px;
     }
     .footer-bottom {
