@@ -1,15 +1,10 @@
-import { client } from '@/sanity/lib/client';
+import { getPageBySlug } from '@/sanity/lib/queries';
 import HakkimizdaContent from './HakkimizdaContent';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export default async function HakkimizdaPage() {
-  let pageData = null;
-  try {
-    pageData = await client.fetch(`*[_type == "page" && slug.current == "hakkimizda"][0]`);
-  } catch (err) {
-    console.error("Failed to fetch hakkimizda page data from Sanity:", err);
-  }
+  const pageData = await getPageBySlug('hakkimizda');
 
   return <HakkimizdaContent initialData={pageData} />;
 }

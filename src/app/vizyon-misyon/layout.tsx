@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Vizyon & Misyon | ZCB İnşaat & Mühendislik',
+  title: 'Vizyon & Misyon',
   description: 'Geleceğin mimarisini inşa etme vizyonumuz ve sarsılmaz mühendislik standartlarına dayalı misyonumuz.',
   alternates: { canonical: '/vizyon-misyon' },
   openGraph: {

@@ -5,12 +5,12 @@ import Image from 'next/image';
 import { useLanguage } from '../context/LanguageContext';
 import { siteData, LanguageDictionary } from '../data';
 import { urlFor } from '../sanity/lib/client';
+import type { GalleryDoc } from '@/types/sanity';
 
 type Category = 'all' | 'exterior' | 'interior' | 'social';
 
 interface GalleryProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  items?: any[];
+  items?: GalleryDoc[];
 }
 
 export default function Gallery({ items }: GalleryProps) {
@@ -20,50 +20,94 @@ export default function Gallery({ items }: GalleryProps) {
 
   // Map Sanity gallery items or fall back to static data
   const activeItems = useMemo(() => {
-    return (items && items.length > 0) ? items.map((item, idx) => {
-      let imageUrl = '';
-      try {
-        imageUrl = item.image ? urlFor(item.image).url() : '/assets/hero_1.png';
-      } catch {
-        imageUrl = '/assets/hero_1.png';
-      }
+    return items && items.length > 0
+      ? items.map((item, idx) => {
+          let thumbUrl = '/assets/hero_1.png';
+          let fullUrl = '/assets/hero_1.png';
+          try {
+            if (item.image) {
+              thumbUrl = urlFor(item.image).width(900).quality(80).auto('format').url();
+              fullUrl = urlFor(item.image).width(1600).quality(85).auto('format').url();
+            }
+          } catch {
+            thumbUrl = '/assets/hero_1.png';
+            fullUrl = '/assets/hero_1.png';
+          }
 
-      return {
-        image: imageUrl,
-        category: item.category || 'exterior',
-        originalIndex: idx,
-        translations: {
-          TR: { title: item.titleTR || '', label: item.category === 'interior' ? 'İç Mekan' : item.category === 'social' ? 'Sosyal Alanlar' : 'Dış Mimari' },
-          EN: { title: item.titleEN || '', label: item.category === 'interior' ? 'Interior' : item.category === 'social' ? 'Social Areas' : 'Exterior' },
-          RU: { title: item.titleRU || '', label: item.category === 'interior' ? 'Интерьер' : item.category === 'social' ? 'Общественные зоны' : 'Экстерьер' }
-        }
-      };
-    }) : siteData.galleryItems.map((item, idx) => ({
-      ...item,
-      originalIndex: idx
-    }));
+          return {
+            key: item._id || String(idx),
+            image: thumbUrl,
+            fullImage: fullUrl,
+            category: item.category || 'exterior',
+            translations: {
+              TR: {
+                title: item.titleTR || '',
+                label:
+                  item.category === 'interior'
+                    ? 'İç Mekan'
+                    : item.category === 'social'
+                      ? 'Sosyal Alanlar'
+                      : 'Dış Mimari',
+              },
+              EN: {
+                title: item.titleEN || '',
+                label:
+                  item.category === 'interior'
+                    ? 'Interior'
+                    : item.category === 'social'
+                      ? 'Social Areas'
+                      : 'Exterior',
+              },
+              RU: {
+                title: item.titleRU || '',
+                label:
+                  item.category === 'interior'
+                    ? 'Интерьер'
+                    : item.category === 'social'
+                      ? 'Общественные зоны'
+                      : 'Экстерьер',
+              },
+            },
+          };
+        })
+      : siteData.galleryItems.map((item, idx) => ({
+          ...item,
+          key: `static-${idx}`,
+          fullImage: item.image,
+        }));
   }, [items]);
 
   // Filter gallery items
-  const filteredItems = activeItems.filter(item => filter === 'all' || item.category === filter);
+  const filteredItems = useMemo(
+    () => activeItems.filter((item) => filter === 'all' || item.category === filter),
+    [activeItems, filter]
+  );
+
+  const handleFilterChange = (cat: Category) => {
+    setFilter(cat);
+    setLightboxIndex(null);
+  };
 
   const handlePrev = useCallback(() => {
-    if (lightboxIndex === null) return;
-    setLightboxIndex((prev) => 
-      prev === 0 ? activeItems.length - 1 : prev! - 1
+    if (lightboxIndex === null || filteredItems.length === 0) return;
+    setLightboxIndex((prev) =>
+      prev === null ? null : prev === 0 ? filteredItems.length - 1 : prev - 1
     );
-  }, [lightboxIndex, activeItems.length]);
+  }, [lightboxIndex, filteredItems.length]);
 
   const handleNext = useCallback(() => {
-    if (lightboxIndex === null) return;
-    setLightboxIndex((prev) => 
-      (prev! + 1) % activeItems.length
+    if (lightboxIndex === null || filteredItems.length === 0) return;
+    setLightboxIndex((prev) =>
+      prev === null ? null : (prev + 1) % filteredItems.length
     );
-  }, [lightboxIndex, activeItems.length]);
+  }, [lightboxIndex, filteredItems.length]);
 
-  // Keyboard navigation for Lightbox
+  // Keyboard navigation and body scroll lock for Lightbox
   useEffect(() => {
     if (lightboxIndex === null) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -76,15 +120,18 @@ export default function Gallery({ items }: GalleryProps) {
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [lightboxIndex, handleNext, handlePrev]);
 
-  const activeLightboxItem = lightboxIndex !== null ? activeItems[lightboxIndex] : null;
+  const activeLightboxItem =
+    lightboxIndex !== null ? filteredItems[lightboxIndex] ?? null : null;
 
   return (
     <section id="gallery" className="sec-padding">
       <div className="container">
-        
         {/* Section title */}
         <div className="text-center" style={{ marginBottom: '4rem' }}>
           <span className="section-tag">{t('menuGallery')}</span>
@@ -92,21 +139,14 @@ export default function Gallery({ items }: GalleryProps) {
         </div>
 
         {/* Filter Tabs */}
-        <div className="gallery-filter-tabs" style={{ display: 'flex', justifyContent: 'center', gap: '1rem', marginBottom: '3.5rem' }}>
+        <div className="gallery-filter-tabs">
           {(['all', 'exterior', 'interior', 'social'] as Category[]).map((cat) => (
             <button
               key={cat}
+              type="button"
               className={`filter-btn ${filter === cat ? 'active' : ''}`}
-              onClick={() => setFilter(cat)}
-              style={{
-                padding: '0.75rem 2rem',
-                fontSize: '0.95rem',
-                fontWeight: '700',
-                backgroundColor: filter === cat ? 'var(--color-accent)' : 'var(--color-light)',
-                color: filter === cat ? 'var(--color-white)' : 'var(--color-dark)',
-                textTransform: 'uppercase',
-                transition: 'all 0.3s ease'
-              }}
+              aria-pressed={filter === cat}
+              onClick={() => handleFilterChange(cat)}
             >
               {t(cat as keyof LanguageDictionary)}
             </button>
@@ -114,182 +154,124 @@ export default function Gallery({ items }: GalleryProps) {
         </div>
 
         {/* Gallery Grid Layout */}
-        <div 
-          className="gallery-grid" 
-          style={{ 
-            display: 'grid', 
-            gridTemplateColumns: 'repeat(3, 1fr)', 
-            gap: '2rem',
-            gridAutoFlow: 'dense'
-          }}
-        >
-          {filteredItems.map((item) => {
+        <div className="gallery-grid">
+          {filteredItems.map((item, filteredIdx) => {
             const itemTrans = item.translations[language];
             return (
               <div
-                key={item.originalIndex}
-                className="gallery-item cursor-pointer"
-                onClick={() => setLightboxIndex(item.originalIndex)}
-                style={{
-                  position: 'relative',
-                  overflow: 'hidden',
-                  cursor: 'pointer'
+                key={item.key}
+                className="gallery-item"
+                role="button"
+                tabIndex={0}
+                aria-label={`${itemTrans.title || 'ZCB İnşaat Galeri'} - ${itemTrans.label}`}
+                onClick={() => setLightboxIndex(filteredIdx)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setLightboxIndex(filteredIdx);
+                  }
                 }}
               >
                 <Image
                   src={item.image}
                   alt={itemTrans.title || 'ZCB İnşaat Galeri'}
-                  width={600}
-                  height={400}
-                  style={{
-                    width: '100%',
-                    height: '320px',
-                    objectFit: 'cover',
-                    transition: 'transform 0.5s ease'
-                  }}
-                  className="hover:scale-105"
+                  width={900}
+                  height={675}
+                  sizes="(max-width: 768px) 100vw, (max-width: 992px) 50vw, 33vw"
                 />
-                
+
                 {/* Visual hover card */}
-                <div 
-                  className="gallery-item-hover" 
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    backgroundColor: 'rgba(46, 48, 59, 0.9)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    opacity: 0,
-                    transition: 'opacity 0.3s ease',
-                    padding: '2rem',
-                    textAlign: 'center',
-                    color: 'var(--color-white)'
-                  }}
-                >
-                  <span style={{ fontSize: '0.8rem', color: 'var(--color-accent)', fontWeight: '700', textTransform: 'uppercase', marginBottom: '0.5rem' }}>
-                    {itemTrans.label}
-                  </span>
-                  <h4 style={{ fontSize: '1.25rem', fontWeight: '700', margin: 0, color: 'var(--color-white)' }}>
-                    {itemTrans.title}
-                  </h4>
+                <div className="gallery-hover">
+                  <span className="gallery-category">{itemTrans.label}</span>
+                  <h4>{itemTrans.title}</h4>
                 </div>
               </div>
             );
           })}
         </div>
-
       </div>
 
       {/* Lightbox Modal */}
       {lightboxIndex !== null && activeLightboxItem && (
-        <div 
-          className="lightbox active" 
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100vh',
-            backgroundColor: 'rgba(23, 24, 30, 0.98)',
-            zIndex: 99999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: 1,
-            visibility: 'visible',
-            transition: 'all 0.3s ease'
-          }}
+        <div
+          className="lightbox active"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeLightboxItem.translations[language].title || t('menuGallery')}
+          onClick={() => setLightboxIndex(null)}
         >
           {/* Close Button */}
-          <button 
-            className="lightbox-close" 
-            onClick={() => setLightboxIndex(null)}
-            style={{
-              position: 'absolute',
-              top: '2rem',
-              right: '2rem',
-              color: 'var(--color-white)',
-              fontSize: '2rem',
-              zIndex: 100
+          <button
+            type="button"
+            className="lightbox-close"
+            aria-label="Kapat"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIndex(null);
             }}
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </button>
 
           {/* Navigation controls */}
-          <button 
-            className="lightbox-arrow lightbox-prev" 
-            onClick={handlePrev}
-            style={{
-              position: 'absolute',
-              left: '2rem',
-              color: 'var(--color-white)',
-              fontSize: '1.5rem',
-              backgroundColor: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              width: '60px',
-              height: '60px',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M15 19L8 12L15 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-          
-          <button 
-            className="lightbox-arrow lightbox-next" 
-            onClick={handleNext}
-            style={{
-              position: 'absolute',
-              right: '2rem',
-              color: 'var(--color-white)',
-              fontSize: '1.5rem',
-              backgroundColor: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.1)',
-              width: '60px',
-              height: '60px',
-              borderRadius: '50%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center'
-            }}
-          >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
+          {filteredItems.length > 1 && (
+            <>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-arrow lightbox-prev"
+                aria-label="Önceki görsel"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handlePrev();
+                }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M15 19L8 12L15 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="lightbox-nav lightbox-arrow lightbox-next"
+                aria-label="Sonraki görsel"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleNext();
+                }}
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </>
+          )}
 
           {/* Center Contents */}
-          <div className="lightbox-content" style={{ maxWidth: '80%', maxHeight: '75%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+          <div
+            className="lightbox-content"
+            onClick={(e) => e.stopPropagation()}
+          >
             <Image
-              src={activeLightboxItem.image}
+              src={activeLightboxItem.fullImage}
               alt={activeLightboxItem.translations[language].title || 'ZCB İnşaat Galeri'}
               width={1600}
               height={1066}
-              style={{ maxWidth: '100%', maxHeight: '65vh', width: 'auto', height: 'auto', objectFit: 'contain', boxShadow: '0 20px 50px rgba(0,0,0,0.5)' }}
+              sizes="90vw"
+              style={{ maxWidth: '100%', maxHeight: '65vh', width: 'auto', height: 'auto', objectFit: 'contain' }}
             />
-            
+
             {/* Specs at the bottom */}
-            <div className="lightbox-caption" style={{ color: 'var(--color-white)', marginTop: '2rem', textAlign: 'center' }}>
-              <span className="lightbox-category" style={{ display: 'block', fontSize: '0.8rem', color: 'var(--color-accent)', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
+            <div className="lightbox-caption">
+              <span className="lightbox-category">
                 {t('lightboxCategory')}: {activeLightboxItem.translations[language].label}
               </span>
-              <h3 className="lightbox-title" style={{ fontSize: '1.5rem', fontWeight: '600', color: 'var(--color-white)', marginTop: '0.5rem' }}>
+              <h3 className="lightbox-title">
                 {activeLightboxItem.translations[language].title}
               </h3>
-              <div className="lightbox-counter" style={{ fontSize: '0.85rem', color: '#a5a9b4', marginTop: '1rem', fontFamily: 'var(--font-heading)' }}>
-                {String(lightboxIndex + 1).padStart(2, '0')} / {String(activeItems.length).padStart(2, '0')}
+              <div className="lightbox-counter">
+                {String(lightboxIndex + 1).padStart(2, '0')} / {String(filteredItems.length).padStart(2, '0')}
               </div>
             </div>
           </div>

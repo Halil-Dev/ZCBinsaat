@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Hakkımızda | ZCB İnşaat & Mühendislik',
+  title: 'Hakkımızda',
   description: "ZCB İnşaat & Mühendislik'in modern şehircilik anlayışı, köklü mühendislik tecrübesi ve kurumsal vizyonu.",
   alternates: { canonical: '/hakkimizda' },
   openGraph: {

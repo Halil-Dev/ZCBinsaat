@@ -24,6 +24,10 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = language.toLowerCase();
+  }, [language]);
+
   const setLanguage = (lang: SupportedLanguages) => {
     setLanguageState(lang);
     localStorage.setItem('zcb_lang', lang);

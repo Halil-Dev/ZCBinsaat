@@ -1,15 +1,10 @@
-import { client } from '@/sanity/lib/client';
+import { getPageBySlug } from '@/sanity/lib/queries';
 import KvkkContent from './KvkkContent';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export default async function KvkkPage() {
-  let pageData = null;
-  try {
-    pageData = await client.fetch(`*[_type == "page" && slug.current == "kvkk"][0]`);
-  } catch (err) {
-    console.error("Failed to fetch kvkk page data from Sanity:", err);
-  }
+  const pageData = await getPageBySlug('kvkk');
 
   return <KvkkContent initialData={pageData} />;
 }

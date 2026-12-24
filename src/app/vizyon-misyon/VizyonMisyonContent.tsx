@@ -2,15 +2,7 @@
 
 import React from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-
-interface ValueItem {
-  titleTR?: string;
-  titleEN?: string;
-  titleRU?: string;
-  descTR?: string;
-  descEN?: string;
-  descRU?: string;
-}
+import type { VisionMissionDoc, VisionMissionValueItem } from '@/types/sanity';
 
 interface MappedValue {
   title: string;
@@ -18,8 +10,7 @@ interface MappedValue {
 }
 
 interface VizyonMisyonContentProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  initialData?: any;
+  initialData?: VisionMissionDoc | null;
 }
 
 export default function VizyonMisyonContent({ initialData }: VizyonMisyonContentProps) {
@@ -86,7 +77,7 @@ export default function VizyonMisyonContent({ initialData }: VizyonMisyonContent
   const valuesTitle = pageData?.[`valuesTitle${language}`] || pageData?.valuesTitleTR || active.valuesTitle;
 
   // Process the valuesList array or use fallback values
-  const values: MappedValue[] = pageData?.valuesList?.map((item: ValueItem) => ({
+  const values: MappedValue[] = pageData?.valuesList?.map((item: VisionMissionValueItem) => ({
     title: item[`title${language}`] || item.titleTR || '',
     desc: item[`desc${language}`] || item.descTR || ''
   })) || active.values;

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'KVKK Aydınlatma Metni | ZCB İnşaat & Mühendislik',
+  title: 'KVKK Aydınlatma Metni',
   description: '6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca kişisel verilerinizin işlenmesi ve korunması ilkeleri.',
   alternates: { canonical: '/kvkk' },
   openGraph: {

@@ -1,15 +1,10 @@
-import { client } from '@/sanity/lib/client';
+import { getPageBySlug } from '@/sanity/lib/queries';
 import CerezPolitikasiContent from './CerezPolitikasiContent';
 
-export const revalidate = 0;
+export const revalidate = 60;
 
 export default async function CerezPolitikasiPage() {
-  let pageData = null;
-  try {
-    pageData = await client.fetch(`*[_type == "page" && slug.current == "cerez-politikasi"][0]`);
-  } catch (err) {
-    console.error("Failed to fetch cerez politikasi page data from Sanity:", err);
-  }
+  const pageData = await getPageBySlug('cerez-politikasi');
 
   return <CerezPolitikasiContent initialData={pageData} />;
 }

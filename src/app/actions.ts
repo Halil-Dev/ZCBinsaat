@@ -2,6 +2,22 @@
 
 import { headers } from 'next/headers';
 
+export type ContactFormErrorCode =
+  | 'RATE_LIMITED'
+  | 'KVKK_REQUIRED'
+  | 'MISSING_FIELDS'
+  | 'FIELD_TOO_LONG'
+  | 'INVALID_PHONE'
+  | 'INVALID_EMAIL'
+  | 'CONFIG_ERROR'
+  | 'SUBMIT_FAILED';
+
+export interface ContactFormResult {
+  success: boolean;
+  errorCode?: ContactFormErrorCode;
+  error?: string;
+}
+
 interface ContactFormData {
   name: string;
   phone: string;
@@ -49,20 +65,19 @@ function isRateLimited(ip: string): boolean {
 // Spreadsheet Formula Injection (CSV/Formula Injection) koruması
 function sanitizeForSpreadsheet(val: string): string {
   const trimmed = val.trim();
-  // Formül tetikleyici karakterlerle başlıyorsa tek tırnak ile kaçış sağla
   if (/^[=+\-@\t\r]/.test(trimmed)) {
     return "'" + trimmed;
   }
   return trimmed;
 }
 
-export async function submitContactForm(data: ContactFormData) {
-  // 1. Bot (Honeypot) Koruması: Bot alanı doluysa sessizce başarılı dön (botu engelle)
+export async function submitContactForm(data: ContactFormData): Promise<ContactFormResult> {
+  // 1. Bot (Honeypot) Koruması
   if (data.honeypot && data.honeypot.trim() !== '') {
     return { success: true };
   }
 
-  // 2. Rate Limiting (Spam / Brute-Force Koruması)
+  // 2. Rate Limiting
   const headersList = await headers();
   const forwardedFor = headersList.get('x-forwarded-for');
   const clientIp =
@@ -73,6 +88,7 @@ export async function submitContactForm(data: ContactFormData) {
   if (clientIp !== 'unknown' && isRateLimited(clientIp)) {
     return {
       success: false,
+      errorCode: 'RATE_LIMITED',
       error: 'Çok fazla talep gönderdiniz. Lütfen birkaç dakika sonra tekrar deneyiniz.',
     };
   }
@@ -81,6 +97,7 @@ export async function submitContactForm(data: ContactFormData) {
   if (data.kvkkAccepted !== true) {
     return {
       success: false,
+      errorCode: 'KVKK_REQUIRED',
       error: 'Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretlemelisiniz.',
     };
   }
@@ -92,28 +109,48 @@ export async function submitContactForm(data: ContactFormData) {
 
   // 4. Sunucu Tarafı Zorunlu Alan Kontrolü
   if (!name || !phone || !email || !message) {
-    return { success: false, error: 'Lütfen tüm alanları eksiksiz doldurunuz.' };
+    return {
+      success: false,
+      errorCode: 'MISSING_FIELDS',
+      error: 'Lütfen tüm alanları eksiksiz doldurunuz.',
+    };
   }
 
-  // 5. Uzunluk ve Format Sınırları (DDoS / Memory Exhaustion Koruması)
+  // 5. Uzunluk ve Format Sınırları
   if (name.length > 100 || phone.length > 35 || email.length > 150 || message.length > 3000) {
-    return { success: false, error: 'Gönderilen bilgiler geçerli karakter sınırlarını aşıyor.' };
+    return {
+      success: false,
+      errorCode: 'FIELD_TOO_LONG',
+      error: 'Gönderilen bilgiler geçerli karakter sınırlarını aşıyor.',
+    };
   }
 
   const phoneRegex = /^[+\d\s()-]{7,25}$/;
   if (!phoneRegex.test(phone)) {
-    return { success: false, error: 'Lütfen geçerli bir telefon numarası giriniz.' };
+    return {
+      success: false,
+      errorCode: 'INVALID_PHONE',
+      error: 'Lütfen geçerli bir telefon numarası giriniz.',
+    };
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return { success: false, error: 'Lütfen geçerli bir e-posta adresi giriniz.' };
+    return {
+      success: false,
+      errorCode: 'INVALID_EMAIL',
+      error: 'Lütfen geçerli bir e-posta adresi giriniz.',
+    };
   }
 
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
   if (!webhookUrl) {
     console.error('GOOGLE_SHEETS_WEBHOOK_URL environment variable is missing.');
-    return { success: false, error: 'Sistem yapılandırma hatası. Lütfen daha sonra tekrar deneyiniz.' };
+    return {
+      success: false,
+      errorCode: 'CONFIG_ERROR',
+      error: 'Sistem yapılandırma hatası. Lütfen daha sonra tekrar deneyiniz.',
+    };
   }
 
   try {
@@ -132,6 +169,7 @@ export async function submitContactForm(data: ContactFormData) {
         timestamp: new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' }),
       }),
       redirect: 'follow',
+      signal: AbortSignal.timeout(10000),
     });
 
     if (!response.ok) {
@@ -141,7 +179,10 @@ export async function submitContactForm(data: ContactFormData) {
     return { success: true };
   } catch (error) {
     console.error('Error submitting contact form:', error);
-    // Güvenlik: Kullanıcıya sunucu iç hata detaylarını ifşa etmiyoruz
-    return { success: false, error: 'Mesajınız iletilirken bir hata oluştu. Lütfen daha sonra tekrar deneyiniz.' };
+    return {
+      success: false,
+      errorCode: 'SUBMIT_FAILED',
+      error: 'Mesajınız iletilirken bir hata oluştu. Lütfen daha sonra tekrar deneyiniz.',
+    };
   }
 }

@@ -5,20 +5,11 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { siteData, SupportedLanguages } from '../data';
+import { trackEvent } from '@/lib/analytics';
+import type { SiteSettings } from '@/types/sanity';
 
 interface NavbarProps {
-  settings?: {
-    phone?: string;
-    phone2?: string;
-    phoneRaw?: string;
-    phoneRaw2?: string;
-    email?: string;
-    address?: string;
-    instagram?: string;
-    facebook?: string;
-    linkedin?: string;
-    youtube?: string;
-  } | null;
+  settings?: SiteSettings | null;
 }
 
 export default function Navbar({ settings }: NavbarProps) {
@@ -26,18 +17,14 @@ export default function Navbar({ settings }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  
+
   const langRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 50);
 
-      // Kullanıcı sayfayı yukarı kaydırdığında veya gezindiğinde URL'deki #hash etiketini temizle
       if (window.location.hash) {
         window.history.replaceState(null, '', window.location.pathname);
       }
@@ -45,7 +32,6 @@ export default function Navbar({ settings }: NavbarProps) {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Eğer sayfa doğrudan #hash ile açıldıysa, ilgili bölüme kaydıktan sonra URL'i temizle
     let timer: ReturnType<typeof setTimeout> | undefined;
     if (window.location.hash) {
       timer = setTimeout(() => {
@@ -68,6 +54,31 @@ export default function Navbar({ settings }: NavbarProps) {
     };
     document.addEventListener('mousedown', clickOutside);
     return () => document.removeEventListener('mousedown', clickOutside);
+  }, []);
+
+  // Close menu or language dropdown on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (menuOpen) {
+          setMenuOpen(false);
+          document.body.classList.remove('menu-open');
+        }
+        if (langOpen) {
+          setLangOpen(false);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [menuOpen, langOpen]);
+
+  // Ensure body class is cleaned up on unmount
+  useEffect(() => {
+    return () => {
+      document.body.classList.remove('menu-open');
+    };
   }, []);
 
   const handleLangChange = (lang: SupportedLanguages) => {
@@ -113,7 +124,6 @@ export default function Navbar({ settings }: NavbarProps) {
     }
   };
 
-  const pathname = usePathname();
   if (pathname?.startsWith('/zcb-admin-panel')) return null;
 
   const phone = settings?.phone || siteData.contactInfo.phone;
@@ -138,14 +148,17 @@ export default function Navbar({ settings }: NavbarProps) {
           <div className="nav-actions">
             {/* Language Selector */}
             <div className={`lang-selector ${langOpen ? 'open' : ''}`} ref={langRef}>
-              <button 
-                className="lang-btn" 
+              <button
+                type="button"
+                className="lang-btn"
                 onClick={() => setLangOpen((prev) => !prev)}
                 aria-expanded={langOpen}
+                aria-haspopup="true"
+                aria-label="Dil seçimi"
               >
                 <span>{language}</span>
                 <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
               <div className="lang-dropdown">
@@ -163,7 +176,15 @@ export default function Navbar({ settings }: NavbarProps) {
             </div>
 
             {/* Menu Trigger */}
-            <button className="menu-trigger" onClick={toggleMenu} aria-label={t('menuBtn')}>
+            <button
+              id="menuTrigger"
+              type="button"
+              className="menu-trigger"
+              onClick={toggleMenu}
+              aria-label={t('menuBtn')}
+              aria-expanded={menuOpen}
+              aria-controls="fullscreen-menu"
+            >
               <span className="menu-text">{t('menuBtn')}</span>
               <div className="hamburger">
                 <span></span>
@@ -176,10 +197,14 @@ export default function Navbar({ settings }: NavbarProps) {
       </header>
 
       {/* Fullscreen Overlay Menu */}
-      <div className={`menu-overlay ${menuOpen ? 'active' : ''}`}>
+      <div
+        id="fullscreen-menu"
+        className={`menu-overlay ${menuOpen ? 'active' : ''}`}
+        aria-hidden={!menuOpen}
+      >
         <div className="menu-bg-accent"></div>
         <div className="menu-content">
-          <nav className="overlay-nav">
+          <nav className="overlay-nav" aria-label="Ana menü">
             <ul>
               <li>
                 <Link href="/" className="menu-link" onClick={handleLogoClick}>
@@ -217,43 +242,55 @@ export default function Navbar({ settings }: NavbarProps) {
             </h3>
             <p style={{ marginTop: '2rem' }}>
               <svg style={{ display: 'inline', marginRight: '8px', flexShrink: 0 }} width="16" height="16" fill="var(--color-accent)" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                <path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
               </svg>
-              <a href={`tel:${phoneRaw}`} style={{ color: 'inherit', textDecoration: 'none' }}>{phone}</a>
+              <a
+                href={`tel:${phoneRaw}`}
+                style={{ color: 'inherit', textDecoration: 'none' }}
+                onClick={() => trackEvent('contact_phone_click', { location: 'navbar', phone: phoneRaw })}
+              >
+                {phone}
+              </a>
             </p>
             {phone2 && (
               <p>
                 <svg style={{ display: 'inline', marginRight: '8px', flexShrink: 0 }} width="16" height="16" fill="var(--color-accent)" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+                  <path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z" />
                 </svg>
-                <a href={`tel:${phoneRaw2 || phone2}`} style={{ color: 'inherit', textDecoration: 'none' }}>{phone2}</a>
+                <a
+                  href={`tel:${phoneRaw2 || phone2}`}
+                  style={{ color: 'inherit', textDecoration: 'none' }}
+                  onClick={() => trackEvent('contact_phone_click', { location: 'navbar', phone: phoneRaw2 || phone2 })}
+                >
+                  {phone2}
+                </a>
               </p>
             )}
             <p>
               <svg style={{ display: 'inline', marginRight: '8px' }} width="16" height="16" fill="var(--color-accent)" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z"/>
+                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2zm13 2.383-4.708 2.825L15 11.105V5.383zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741zM1 11.105l4.708-2.897L1 5.383v5.722z" />
               </svg>
               {email}
             </p>
             <p>
               <svg style={{ display: 'inline', marginRight: '8px', flexShrink: 0 }} width="16" height="16" fill="var(--color-accent)" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+                <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" />
               </svg>
               <span>{address}</span>
             </p>
 
             <div className="menu-socials">
               {instagram && instagram !== '#' && (
-                <a href={instagram} target="_blank" rel="noopener noreferrer">IG</a>
+                <a href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
               )}
               {facebook && facebook !== '#' && (
-                <a href={facebook} target="_blank" rel="noopener noreferrer">FB</a>
+                <a href={facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">FB</a>
               )}
               {linkedin && linkedin !== '#' && (
-                <a href={linkedin} target="_blank" rel="noopener noreferrer">LN</a>
+                <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LN</a>
               )}
               {youtube && youtube !== '#' && (
-                <a href={youtube} target="_blank" rel="noopener noreferrer">YT</a>
+                <a href={youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
               )}
             </div>
           </div>
